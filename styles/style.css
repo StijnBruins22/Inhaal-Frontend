@@ -1,10 +1,21 @@
+/* Volgorde van properties binnen een selector (functioneel):
+   1. positie en layout   (position, display, grid, flex, gap)
+   2. box model           (width, height, margin, padding)
+   3. box styling         (background, border, border-radius)
+   4. typografie          (font, line-height, text-align, color)
+   5. animatie            (transition, animation)
+   Schrijfwijze variabelen: met-streepjes, bijv. --color-text */
+
+
+
+
+
 /**************/
 /* CSS REMEDY */
 /**************/
 *, *::after, *::before {
-  box-sizing:border-box;  
+	box-sizing:border-box;
 }
-
 
 
 
@@ -13,19 +24,146 @@
 /*********************/
 /* CUSTOM PROPERTIES */
 /*********************/
+/* licht thema */
 :root {
-	/* startje */
 	--color-text:#111;
 	--color-background:#eee;
+}
+
+/* donker thema */
+@media (prefers-color-scheme:dark) {
+	:root {
+		/* kleuren voor donker thema */
+	}
 }
 
 
 
 
 
-/****************/
-/* JOUW STYLING */
-/****************/
+/********************/
+/* ALGEMENE STIJLEN */
+/********************/
+/* --- html en body --- */
 
-/* jouw code */
+/* --- koppen en tekst --- */
 
+/* --- links en focus --- */
+
+/* --- afbeeldingen --- */
+
+/* --- skip link --- */
+
+
+
+
+
+/**********/
+/* HEADER */
+/**********/
+/* --- logo --- */
+
+/* --- hoofdmenu (details en summary) --- */
+
+/* --- submenu's en menukaartjes --- */
+
+/* --- gebruikersmenu --- */
+
+/* --- zoeken --- */
+
+
+
+
+
+/**********/
+/* FOOTER */
+/**********/
+/* --- vraag stellen --- */
+
+/* --- social media --- */
+
+/* --- juridische links --- */
+
+
+
+
+
+/********/
+/* MAIN */
+/********/
+
+
+
+
+
+/************/
+/* HOMEPAGE */
+/************/
+/* --- hero --- */
+
+/* --- trots --- */
+
+/* --- alle mogelijkheden --- */
+
+/* --- vrouwen bij defensie --- */
+
+/* --- interessegebieden --- */
+
+/* --- keuzekompas --- */
+
+/* --- ontmoet defensie --- */
+
+
+
+
+
+/******************/
+/* VACATUREPAGINA */
+/******************/
+/* --- hero en voorwaarden --- */
+
+/* --- dit ga je doen --- */
+
+/* --- dit is je team --- */
+
+/* --- dit krijg je van ons --- */
+
+/* --- we leiden je op --- */
+
+/* --- sollicitatieproces --- */
+
+/* --- dit ben jij --- */
+
+/* --- hoe bereid ik me voor --- */
+
+/* --- ontmoet defensie --- */
+
+/* --- meer weten --- */
+
+/* --- ook interessant --- */
+
+
+
+
+
+/***********************************/
+/* OPSLAAN-KNOP (MICRO-INTERACTIE) */
+/***********************************/
+/* --- knop --- */
+
+/* --- opgeslagen (aria-pressed="true") --- */
+
+/* --- animatie hartje --- */
+
+/* --- minder beweging (prefers-reduced-motion) --- */
+
+
+
+
+
+/*********************************/
+/* RESPONSIVE (GROTERE SCHERMEN) */
+/*********************************/
+/* --- vanaf tablet --- */
+
+/* --- vanaf desktop --- */
