@@ -1,21 +1,494 @@
 <!DOCTYPE html>
 <html lang="nl">
-	
+
 <head>
 	<meta charset="UTF-8">
-	<meta name="author" content="jouw naam">
+	<meta name="author" content="Stijn Bruins">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	
-	<title>Howdy FED2526</title>
-	
+	<meta name="description" content="Werken bij Defensie: bekijk vacatures, opleidingen en ontdek wat je kunt. Studentproject CMD.">
+
+	<title>Werken bij Defensie | Tijd voor Defensie</title>
+
 	<link href="styles/style.css" rel="stylesheet">
 	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 
 <body>
-	<h1>Howdy FED2526</h1>
+	
+	<a href="#inhoud">Naar hoofdinhoud</a>
+
+	<!-- ==================== Header ==================== -->
+	<header>
+		<!-- Menuknop: opent het hoofdmenu -->
+		<button type="button" aria-expanded="false" aria-controls="hoofdmenu">
+			<img src="images/icons/menu.svg" alt="">
+			<span>Menu</span>
+		</button>
+
+		<a href="index.html">
+			<img src="images/icons/logo-defensie.svg" alt="Ministerie van Defensie, naar de homepage">
+		</a>
+
+		<a href="https://kandidaat.werkenbijdefensie.nl">
+			<img src="images/icons/gebruiker.svg" alt="">
+			<span>Mijn omgeving</span>
+		</a>
+
+		<button type="button">
+			<img src="images/icons/zoeken.svg" alt="">
+			<span>Zoeken</span>
+		</button>
+
+		<!-- Hoofdmenu -->
+		<nav id="hoofdmenu" aria-label="Hoofdmenu">
+			<ul>
+				<li><a href="vacature.html">Vacatures</a></li>
+				<li><a href="https://werkenbijdefensie.nl/opleidingen">Opleidingen</a></li>
+				<li><a href="https://werkenbijdefensie.nl/ontmoet-defensie/">Ontdek Defensie</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- ==================== Main ==================== -->
+	<main id="inhoud">
+
+		<!-- Hero -->
+		<section>
+			<h1>Tijd voor Defensie</h1>
+			<img src="images/home/hero.webp" alt="Militair aan het werk op de brug van een marineschip">
+			<ul>
+				<li><a href="vacature.html">Vacatures</a></li>
+				<li><a href="https://werkenbijdefensie.nl/opleidingen">Opleidingen</a></li>
+			</ul>
+			<button type="button">Bekijk video</button>
+		</section>
+
+		<!-- Ontdek wat trots met je doet -->
+		<section>
+			<h2>Ontdek wat trots met je doet</h2>
+			<ul>
+				<li>
+					<article>
+						<h3>Verleg je grenzen.</h3>
+						<img src="images/home/trots-grenzen.webp" alt="Militair met helm in camouflagepak, op de achtergrond parachutisten">
+						<p>Dit werk leert je doorgaan.</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Stijg boven jezelf uit.</h3>
+						<img src="images/home/trots-boven-jezelf.webp" alt="Groep militairen bij een gevechtsvliegtuig">
+						<p>Dit werk laat zien wat je kunt.</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Thuis is trots.</h3>
+						<img src="images/home/trots-thuis.webp" alt="Militair in blauw uniform houdt zijn dochtertje vast">
+						<p>Dit werk maakt ook thuis trots.</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Vol trots.</h3>
+						<img src="images/home/trots-vol-trots.webp" alt="Militair te paard in ceremonieel uniform met berenmuts">
+						<p>Dit werk staat voor iets groters.</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Op elkaar bouwen.</h3>
+						<img src="images/home/trots-elkaar.webp" alt="Twee militairen met rode baretten lachen naar elkaar">
+						<p>Dit werk doe je niet alleen.</p>
+					</article>
+				</li>
+			</ul>
+		</section>
+
+		<!-- Bekijk alle mogelijkheden -->
+		<section>
+			<h2>Bekijk alle mogelijkheden</h2>
+			<p>Lijkt een toekomst bij Defensie je wel wat, maar ben je nog aan het oriënteren? Bekijk hier je opties om direct aan de slag te gaan, eerst verder te leren of te ontdekken wat je kan. Wil je militair worden maar kan je niet kiezen? Doe dan een open sollicitatie militair en ontdek al jouw mogelijkheden, zowel voltijd als deeltijd!</p>
+
+			<!-- Snelkoppelingen naar de 4 groepen -->
+			<ul>
+				<li><a href="#vacatures">Vacatures <span>(5)</span></a></li>
+				<li><a href="#open-sollicitatie">Open sollicitatie <span>(6)</span></a></li>
+				<li><a href="#opleidingen">Opleidingen <span>(5)</span></a></li>
+				<li><a href="#ontdekken">Ontdekken wat ik kan <span>(5)</span></a></li>
+			</ul>
+
+			<!-- Groep 1: Vacatures -->
+			<section id="vacatures">
+				<h3>Vacatures</h3>
+				<ul>
+					<li>
+						<article>
+							<h4>Militair</h4>
+							<img src="images/home/militair.webp" alt="Militair met helm en camouflagekleding">
+							<p>Sta paraat voor vrede en veiligheid.</p>
+							<a href="vacature.html">Bekijk militaire vacatures</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Burger</h4>
+							<img src="images/home/burger.webp" alt="Lachende vrouw in een blauwe polo">
+							<p>Geen militair, toch Defensie.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures">Bekijk burgervacatures</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Reservist</h4>
+							<img src="images/home/reservist.webp" alt="Militair met baret en wapen">
+							<p>Naast je huidige baan of studie betaald werken bij Defensie.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/reservisten">Bekijk vacatures voor reservisten</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Herintreder</h4>
+							<img src="images/home/herintreder.webp" alt="Lachende militair in camouflagepak met de Nederlandse vlag op zijn mouw">
+							<p>Voor als het weer begint te kriebelen.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/herintreder-vacatures">Bekijk vacatures voor herintreders</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Veiligheid &amp; Vakmanschap (VeVa)</h4>
+							<img src="images/home/veva.webp" alt="Lachende jonge vrouw in een groen werkuniform">
+							<p>Voor als je je VeVa opleiding bijna hebt afgerond.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/veva-vacatures">Bekijk VeVa-vacatures</a>
+						</article>
+					</li>
+				</ul>
+			</section>
+
+			<!-- Groep 2: Open sollicitatie -->
+			<section id="open-sollicitatie">
+				<h3>Open sollicitatie</h3>
+				<ul>
+					<li>
+						<article>
+							<h4>Burgermedewerker</h4>
+							<img src="images/home/burger.webp" alt="Lachende vrouw in een blauwe polo">
+							<p>Geen militair, toch Defensie? Er is op dit moment geen open sollicitatie mogelijk.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures">Bekijk burgervacatures</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militair Techniek</h4>
+							<img src="images/home/militair-techniek.webp" alt="Militair met helm en veiligheidsbril">
+							<p>Voertuigen, schepen en vliegtuigen in beweging en gevechtsklaar houden.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures">Solliciteren als militair Techniek</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militair Digitaal</h4>
+							<img src="images/home/militair-digitaal.webp" alt="Militair met camouflageverf praat in een radio">
+							<p>Cruciale informatie altijd veilig en op tijd bij de juiste mensen laten aankomen.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures">Solliciteren als militair Digitaal</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militair Logistiek</h4>
+							<img src="images/home/militair-logistiek.webp" alt="Lachende militair met helm">
+							<p>Zonder de juiste ondersteuning kunnen de gevechtseenheden hun missie niet volbrengen.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures">Solliciteren als militair Logistiek</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militair Medisch</h4>
+							<img src="images/home/militair-medisch.webp" alt="Militair met helm en de Nederlandse vlag op zijn mouw">
+							<p>De medische zorg van Defensie is altijd dichtbij.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures">Solliciteren als militair Medisch</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militair Gevechtseenheden</h4>
+							<img src="images/home/militair-gevecht.webp" alt="Militair met bivakmuts en skibril">
+							<p>Verleg je grenzen om vrede en veiligheid te waarborgen.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures">Solliciteren als militair Gevechtseenheden</a>
+						</article>
+					</li>
+				</ul>
+			</section>
+
+			<!-- Groep 3: Opleidingen -->
+			<section id="opleidingen">
+				<h3>Opleidingen</h3>
+				<ul>
+					<li>
+						<article>
+							<h4>Studiedeal</h4>
+							<img src="images/home/studiedeal.webp" alt="Jongeman in een grijs T-shirt aan een bureau">
+							<p>Je MBO, HBO of WO studie in techniek, bouw, ICT, zorg of logistiek volledig betaald.</p>
+							<a href="https://werkenbijdefensie.nl/studiedeal">Bekijk studiedeals</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Stage</h4>
+							<img src="images/home/stage.webp" alt="Lachende vrouw in een polo in een serverruimte">
+							<p>Leren terwijl je werkt met snuffel-, meeloop-, of afstudeerstages voor MBO, HBO of WO.</p>
+							<a href="https://werkenbijdefensie.nl/jouw-stage">Bekijk stages</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Doe de mbo-opleiding BBL</h4>
+							<img src="images/home/bbl.webp" alt="Militair met helm praat in een radio">
+							<p>Volg de militaire opleiding tot automonteur of verbindingsdienst en krijg direct salaris.</p>
+							<a href="https://werkenbijdefensie.nl/ga-werken-en-leren-bbl">Ontdek meer over de mbo-opleiding BBL</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Doe de mbo-opleiding VeVa</h4>
+							<img src="images/home/veva.webp" alt="Lachende jonge vrouw in een groen werkuniform">
+							<p>Volg de opleiding Veiligheid &amp; Vakmanschap en doe skills op bij Defensie.</p>
+							<a href="https://werkenbijdefensie.nl/vacatures/veva-vacatures">Ontdek meer over de mbo-opleiding VeVa</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Militaire bachelor</h4>
+							<img src="images/home/militaire-bachelor.webp" alt="Lachende jongeman in een donkerblauw uniform">
+							<p>Volg een universitaire bachelor bij Defensie.</p>
+							<a href="https://werkenbijdefensie.nl/studeren">Bekijk bachelors</a>
+						</article>
+					</li>
+				</ul>
+			</section>
+
+			<!-- Groep 4: Ontdekken wat ik kan -->
+			<section id="ontdekken">
+				<h3>Ontdekken wat ik kan</h3>
+				<ul>
+					<li>
+						<article>
+							<h4>Nationale Weerbaarheids Training</h4>
+							<img src="images/home/nwt.webp" alt="Lachende militair met camouflageverf op zijn gezicht">
+							<p>Ontwikkel jezelf in een paar maanden tot reservist.</p>
+							<a href="https://werkenbijdefensie.nl/nationale-weerbaarheidstraining">Ontdek NWT</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Dienjaar</h4>
+							<img src="images/home/dienjaar.webp" alt="Vrouw in een zwart T-shirt in een sporthal">
+							<p>Haal een jaar lang alles uit jezelf.</p>
+							<a href="https://werkenbijdefensie.nl/dienjaar">Ontdek Dienjaar</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Maatschappelijke Diensttijd</h4>
+							<img src="images/home/mdt.webp" alt="Twee lachende jongemannen tijdens een training">
+							<p>Zet je een paar weken in voor de samenleving.</p>
+							<a href="https://werkenbijdefensie.nl/ontmoet-defensie/evenementen/mdt-missie-227">Ontdek MDT Missie</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Specialistisch Dienjaar</h4>
+							<img src="images/home/specialistisch-dienjaar.webp" alt="Militair met een grijze baret in camouflagepak">
+							<p>365 dagen jouw vakkennis.</p>
+							<a href="https://werkenbijdefensie.nl/specialistisch-dienjaar">Ontdek meer over het Specialistisch Dienjaar</a>
+						</article>
+					</li>
+					<li>
+						<article>
+							<h4>Defensity College</h4>
+							<img src="images/home/defensity-college.webp" alt="Jonge vrouw in camouflagepak">
+							<p>Het beste uit je studententijd halen met een bijbaan bij Defensie.</p>
+							<a href="https://werkenbijdefensie.nl/interessegebieden/werkstudent">Ontdek meer over Defensity College</a>
+						</article>
+					</li>
+				</ul>
+			</section>
+		</section>
+
+		<!-- Elke missie heeft vrouwen nodig -->
+		<section>
+			<h2>Elke missie heeft vrouwen nodig</h2>
+			<img src="images/home/vrouwen.webp" alt="Vrouwelijke militair in een blauw uniform met pet kijkt over het water">
+			<p>Als vrouwelijke militair ben je onmisbaar voor het succes van onze missies. Omdat je goed bent in je werk, maar ook door de andere perspectieven die je op tafel legt en de nieuwe deuren die je opent.</p>
+			<a href="https://werkenbijdefensie.nl/jouw-mogelijkheden">Ontmoet de vrouwen</a>
+		</section>
+
+		<!-- Interessegebieden -->
+		<section>
+			<h2>Interessegebieden</h2>
+			<p>Kies de richting die aansluit bij jouw interesses.</p>
+
+			<!-- Snelkoppelingen naar de gebieden -->
+			<ul>
+				<li><a href="#techniek">Techniek</a></li>
+				<li><a href="#digitaal">Digitaal</a></li>
+				<li><a href="#ondersteuning">Ondersteuning</a></li>
+				<li><a href="#zorg">Zorg</a></li>
+				<li><a href="#gevechtseenheden">Gevechtseenheden</a></li>
+				<li><a href="#in-de-lucht">In de lucht</a></li>
+				<li><a href="#op-het-water">Op het water</a></li>
+				<li><a href="#beveiliging">Beveiliging</a></li>
+			</ul>
+
+			<ul>
+				<li>
+					<article id="techniek">
+						<h3>Beheers de techniek</h3>
+						<img src="images/home/interesse-techniek.webp" alt="Monteurs werken aan een voertuig in een werkplaats">
+						<p>Jouw technische skills zijn hard nodig. Om onze voertuigen, schepen en vliegtuigen in beweging te houden, onze wapens gevechtsklaar te maken en onze communicatieapparatuur perfect te laten werken. Beheers jij de techniek?</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden/beheers-de-techniek">Ontdek meer over techniek</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in de techniek</a>
+					</article>
+				</li>
+				<li>
+					<article id="digitaal">
+						<h3>Verover het digitale domein</h3>
+						<img src="images/home/interesse-digitaal.webp" alt="Militair met een radio in een voertuig">
+						<p>Als IT’er bij Defensie ben jij de onzichtbare kracht achter elke missie. Van hightech cybersecurity en netwerkbeheer tot satellietcommunicatie en radarsystemen: jij zorgt dat cruciale informatie altijd veilig en op tijd bij de juiste mensen komt. Tijd voor ICT die levens redt.</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden/verover-het-digitale-domein">Ontdek meer over digitaal</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in het digitale domein</a>
+					</article>
+				</li>
+				<li>
+					<article id="ondersteuning">
+						<h3>Bied onmisbare ondersteuning</h3>
+						<img src="images/home/interesse-ondersteuning.webp" alt="Matroos trekt aan een touw aan dek van een schip">
+						<p>Binnen Defensie draait alles om samenwerking. Van voeding en brandstof tot bewapening: zonder de juiste ondersteuning kunnen de militairen hun missie niet volbrengen. Zet je in voor de frontlinie en de mensen daarachter. Bied geen gewone ondersteuning, maar life support.</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden/bied-onmisbare-ondersteuning">Ontdek meer over ondersteuning</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in de ondersteuning</a>
+					</article>
+				</li>
+				<li>
+					<article id="zorg">
+						<h3>Bied de beste medische zorg</h3>
+						<img src="images/home/interesse-zorg.webp" alt="Militair met helm bij een helikopter">
+						<p>Onze militairen moeten áltijd kunnen rekenen op de beste medische zorg. Of het nu gaat om het hechten van een wond op een marineschip in de storm of het uitvoeren van een operatie in een veldhospitaal in de woestijn, één ding is zeker: de medische zorg van Defensie is altijd dichtbij.</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden/bied-de-beste-medische-zorg">Ontdek meer over zorg</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in de zorg</a>
+					</article>
+				</li>
+				<li>
+					<article id="gevechtseenheden">
+						<h3>Ga het gevecht aan</h3>
+						<img src="images/home/interesse-gevecht.webp" alt="Militairen met bivakmuts in een voertuig">
+						<p>Gewapend optreden kan onvermijdelijk zijn en het vergt moed om door te gaan waar anderen stoppen. Maar jij hebt het in je om grenzen te verleggen om vrede en veiligheid te waarborgen. Geen vechtersbaas, maar baas over het gevecht?</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden/ga-het-gevecht-aan">Ontdek meer over gevechtseenheden</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures bij de gevechtseenheden</a>
+					</article>
+				</li>
+				<li>
+					<article id="in-de-lucht">
+						<h3>De kracht in het luchtruim</h3>
+						<img src="images/home/interesse-lucht.webp" alt="Militair wijst iets aan op een kaart in een briefingruimte">
+						<p>Voor jou is the sky the limit. Werken bij de ‘luchtvaartmaatschappij’ van Defensie betekent werken met uniek materieel, vliegen op bijzondere bestemmingen en getraind worden om te presteren op het allerhoogste niveau. Tijd om je vleugels uit te slaan.</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden">Ontdek meer over werken in de lucht</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in de lucht</a>
+					</article>
+				</li>
+				<li>
+					<article id="op-het-water">
+						<h3>Avontuur op of onder water</h3>
+						<img src="images/home/interesse-water.webp" alt="Bemanning aan het werk op de brug van een marineschip">
+						<p>Bij de Marine ben je wereldwijd inzetbaar, waarbij je niet alleen de veiligheid op zee waarborgt, maar ook avontuur en nieuwe ervaringen opdoet. Met een krachtige vloot en uitdagende missies krijg je de kans om te werken in een dynamische en internationale omgeving. Is voor jou geen zee te hoog?</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden">Ontdek meer over werken op het water</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures op het water</a>
+					</article>
+				</li>
+				<li>
+					<article id="beveiliging">
+						<h3>Beveilig wat belangrijk is</h3>
+						<img src="images/home/interesse-beveiliging.webp" alt="Twee militairen van de Marechaussee in een auto">
+						<p>Bescherming is essentieel, vooral wanneer het gaat om onze luchthavens, grenzen of koninklijke paleizen. Zonder de juiste beveiliging zouden deze cruciale plekken kwetsbaar zijn. Grenzen bewaken én verleggen?</p>
+						<a href="https://werkenbijdefensie.nl/inspiratiegebieden">Ontdek meer over beveiliging</a>
+						<a href="https://werkenbijdefensie.nl/vacatures">Bekijk vacatures in de beveiliging</a>
+					</article>
+				</li>
+			</ul>
+		</section>
+
+		<!-- Keuzekompas -->
+		<section>
+			<h2>Precies weten waar jij past bij Defensie?</h2>
+			<img src="images/home/keuzekompas.webp" alt="Militair met helm en camouflageverf kijkt in de camera">
+			<p>Vul het keuzekompas in en ontdek binnen 10 minuten welke opleidingen en vacatures bij jou passen op basis van je interesses en talenten.</p>
+			<a href="https://keuzekompas.werkenbijdefensie.nl/keuzekompas/long">Start Keuzekompas</a>
+		</section>
+
+		<!-- Ontmoet Defensie -->
+		<section>
+			<h2>Ontmoet Defensie</h2>
+			<p>Alle (online) events van Defensie op een rij.</p>
+			<ul>
+				<li>
+					<article>
+						<h3>Meeloopdag Marine</h3>
+						<img src="images/home/event-meeloopdag-marine.webp" alt="Marinemilitairen bij een geel duikvaartuig">
+						<p><time datetime="2026-12-16">Wo. 16 december 2026</time></p>
+						<p>en 1 andere datum</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Voorlichting Luchtmacht</h3>
+						<img src="images/home/event-voorlichting-luchtmacht.webp" alt="Militairen werken aan een vliegtuigmotor">
+						<p><time datetime="2026-12-16">Wo. 16 december 2026</time></p>
+						<p>en 1 andere datum</p>
+					</article>
+				</li>
+				<li>
+					<article>
+						<h3>Voorlichting Defensie</h3>
+						<img src="images/home/event-voorlichting-defensie.webp" alt="Pantservoertuig en gevechtsvliegtuigen op een landingsbaan">
+						<p><time datetime="2026-12-21">Ma. 21 december 2026</time></p>
+						<p>en 4 andere data</p>
+					</article>
+				</li>
+			</ul>
+			<a href="https://werkenbijdefensie.nl/ontmoet-defensie/">Alle evenementen <span>(180)</span></a>
+		</section>
+
+	</main>
+
+	<!-- ==================== Footer ==================== -->
+	<footer>
+		<a href="https://werkenbijdefensie.nl/contact">Stel je vraag hier</a>
+
+		<nav aria-label="Social media">
+			<ul>
+				<li><a href="https://www.instagram.com/werkenbijdefensie/">Instagram</a></li>
+				<li><a href="https://www.youtube.com/user/werkenbijdefensie">YouTube</a></li>
+				<li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+				<li><a href="https://www.facebook.com/werkenbijdefensie">Facebook</a></li>
+				<li><a href="https://www.twitch.tv/">Twitch</a></li>
+				<li><a href="https://werkenbijdefensie.nl/contact">WhatsApp</a></li>
+			</ul>
+		</nav>
+
+		<p>© 2026 Werken bij Defensie</p>
+
+		<nav aria-label="Juridische informatie">
+			<ul>
+				<li><a href="https://werkenbijdefensie.nl/responsible-disclosure">Responsible disclosure</a></li>
+				<li><a href="https://werkenbijdefensie.nl/disclaimer">Disclaimer</a></li>
+				<li><a href="https://werkenbijdefensie.nl/cookiebeleid">Cookiebeleid</a></li>
+				<li><a href="https://werkenbijdefensie.nl/privacyverklaring">Privacyverklaring</a></li>
+			</ul>
+		</nav>
+
+		<p>FED project. Dit is geen officiële website van Defensie.</p>
+	</footer>
 
 	<script defer src="scripts/script.js"></script>
 </body>
-	
+
 </html>
