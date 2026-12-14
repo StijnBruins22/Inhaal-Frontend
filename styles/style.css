@@ -24,19 +24,106 @@
 
 
 
+/*********/
+/* FONTS */
+/*********/
+/* De echte site gebruikt Ferry en Degular. Dat zijn betaalde lettertypes.
+   Ik gebruik twee gratis lettertypes die erop lijken (licentie: SIL Open Font
+   License, zie de map fonts). Ze staan zelf op de server met @font-face,
+   want de koppeling met Google Fonts mag in Europa niet (AVG).
+   woff2 is het kleinst en snelst, woff is de reserve voor oudere browsers. */
+
+/* --- koppen: Archivo Black (lijkt op Ferry) --- */
+@font-face {
+	font-family:"Archivo Black";
+	src:url("../fonts/archivo-black.woff2") format("woff2"),
+		url("../fonts/archivo-black.woff") format("woff");
+	font-weight:900;
+	font-style:normal;
+	font-display:fallback;
+}
+
+/* --- tekst: Figtree (lijkt op Degular) --- */
+@font-face {
+	font-family:"Figtree";
+	src:url("../fonts/figtree-400.woff2") format("woff2"),
+		url("../fonts/figtree-400.woff") format("woff");
+	font-weight:400;
+	font-style:normal;
+	font-display:fallback;
+}
+
+@font-face {
+	font-family:"Figtree";
+	src:url("../fonts/figtree-500.woff2") format("woff2"),
+		url("../fonts/figtree-500.woff") format("woff");
+	font-weight:500;
+	font-style:normal;
+	font-display:fallback;
+}
+
+@font-face {
+	font-family:"Figtree";
+	src:url("../fonts/figtree-700.woff2") format("woff2"),
+		url("../fonts/figtree-700.woff") format("woff");
+	font-weight:700;
+	font-style:normal;
+	font-display:fallback;
+}
+
+
+
+
+
 /*********************/
 /* CUSTOM PROPERTIES */
 /*********************/
+/* De kleuren komen van werkenbijdefensie.nl (hun eigen custom properties).
+   De echte site heeft alleen een donker thema; het lichte thema heb ik zelf
+   gemaakt met dezelfde merkkleuren. */
+
 /* licht thema */
 :root {
-	--color-text:#111;
-	--color-background:#eee;
+	/* kleuren */
+	--color-background:#ffffff;
+	--color-section:#f2f2f2;
+	--color-surface:#e0e3e7;
+	--color-text:#191d1f;
+	--color-text-muted:#4f5357;
+	--color-border:#c4c7cb;
+	--color-accent:#ffac00;
+	--color-on-accent:#191d1f;
+	--color-button-secondary:#d7dade;
+	--color-focus:#191d1f;
+
+	/* lettertypes */
+	--font-body:"Figtree", Arial, sans-serif;
+	--font-heading:"Archivo Black", "Arial Black", sans-serif;
+
+	/* ruimte (rem schaalt mee met de lettergrootte van de gebruiker) */
+	--space-xs:0.25rem;
+	--space-s:0.5rem;
+	--space-m:1rem;
+	--space-l:1.5rem;
+	--space-xl:2.5rem;
+
+	/* vormen */
+	--radius-s:0.3125rem;
+	--radius-m:1rem;
+	--radius-round:999rem;
 }
 
-/* donker thema */
+/* donker thema: zoals werkenbijdefensie.nl */
 @media (prefers-color-scheme:dark) {
 	:root {
-		/* kleuren voor donker thema */
+		--color-background:#24282b;
+		--color-section:#191d1f;
+		--color-surface:#2f3436;
+		--color-text:#ffffff;
+		--color-text-muted:#c4c7cb;
+		--color-border:#4f5357;
+		--color-button-secondary:rgb(79 83 87 / 0.79);
+		--color-focus:#ffac00;
 	}
 }
 
@@ -48,14 +135,112 @@
 /* ALGEMENE STIJLEN */
 /********************/
 /* --- html en body --- */
+html {
+	color-scheme:light dark; /* formulieren en scrollbalken volgen het thema */
+}
+
+body {
+	margin:0;
+
+	background-color:var(--color-background);
+
+	font-family:var(--font-body);
+	font-weight:500;
+	line-height:1.5;
+	color:var(--color-text);
+}
 
 /* --- koppen en tekst --- */
+h1, h2, h3, h4 {
+	margin-block:0 var(--space-m);
+
+	font-family:var(--font-heading);
+	font-weight:900;
+	line-height:1.1;
+}
+
+h1 {
+	font-size:2.5rem;
+	text-transform:uppercase;
+}
+
+h2 {
+	font-size:2rem;
+	text-transform:uppercase;
+}
+
+h3 {
+	font-size:1.375rem;
+}
+
+h4 {
+	font-size:1.125rem;
+}
+
+p {
+	margin-block:0 var(--space-m);
+}
 
 /* --- links en focus --- */
+a {
+	color:inherit;
+	text-decoration-thickness:0.0625rem;
+	text-underline-offset:0.2em;
+}
+
+a:hover {
+	text-decoration-thickness:0.1875rem;
+}
+
+/* alles waar je op kunt klikken krijgt een handje */
+summary, button {
+	cursor:pointer;
+}
+
+/* duidelijke rand rond het element waar je met de Tab-toets op staat */
+:focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+	outline-offset:0.1875rem;
+}
 
 /* --- afbeeldingen --- */
+img {
+	display:block;
+	max-width:100%;
+	height:auto;
+}
 
 /* --- skip link --- */
+/* verstopt boven de pagina, komt tevoorschijn als je op Tab drukt */
+body > a:first-child {
+	position:absolute;
+	top:var(--space-s);
+	left:var(--space-s);
+	z-index:10;
+	transform:translateY(-200%);
+
+	padding:var(--space-s) var(--space-m);
+
+	background-color:var(--color-accent);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	color:var(--color-on-accent);
+
+	transition:transform 0.2s;
+}
+
+body > a:first-child:focus {
+	transform:translateY(0);
+}
+
+/* --- minder beweging --- */
+/* wie in zijn instellingen 'minder beweging' aanzet, krijgt geen animatie */
+@media (prefers-reduced-motion:reduce) {
+	body > a:first-child {
+		transition:none;
+	}
+}
 
 
 
