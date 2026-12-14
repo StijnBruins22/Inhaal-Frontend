@@ -104,7 +104,7 @@ main > section:first-child li:first-child a {
 
 /* Opleidingen: grijs */
 main > section:first-child li:last-child a {
-	background-color:rgb(79 83 87 / 0.79);
+	background-color:#43474a;
 }
 
 /* Bekijk video op YouTube: alleen een rand */
