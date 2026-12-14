@@ -4,7 +4,10 @@
    3. box styling         (background, border, border-radius)
    4. typografie          (font, line-height, text-align, color)
    5. animatie            (transition, animation)
-   Schrijfwijze variabelen: met-streepjes, bijv. --color-text */
+   Schrijfwijze variabelen: met-streepjes, bijv. --color-text
+
+   Dit bestand geldt voor beide pagina's (index.html en vacature.html).
+   Wat maar op één pagina voorkomt, staat in home.css of vacature.css. */
 
 
 
@@ -91,71 +94,6 @@
 /********/
 /* MAIN */
 /********/
-
-
-
-
-
-/************/
-/* HOMEPAGE */
-/************/
-/* --- hero --- */
-
-/* --- trots --- */
-
-/* --- alle mogelijkheden --- */
-
-/* --- vrouwen bij defensie --- */
-
-/* --- interessegebieden --- */
-
-/* --- keuzekompas --- */
-
-/* --- ontmoet defensie --- */
-
-
-
-
-
-/******************/
-/* VACATUREPAGINA */
-/******************/
-/* --- hero en voorwaarden --- */
-
-/* --- dit ga je doen --- */
-
-/* --- dit is je team --- */
-
-/* --- dit krijg je van ons --- */
-
-/* --- we leiden je op --- */
-
-/* --- sollicitatieproces --- */
-
-/* --- dit ben jij --- */
-
-/* --- hoe bereid ik me voor --- */
-
-/* --- ontmoet defensie --- */
-
-/* --- meer weten --- */
-
-/* --- ook interessant --- */
-
-
-
-
-
-/***********************************/
-/* OPSLAAN-KNOP (MICRO-INTERACTIE) */
-/***********************************/
-/* --- knop --- */
-
-/* --- opgeslagen (aria-pressed="true") --- */
-
-/* --- animatie hartje --- */
-
-/* --- minder beweging (prefers-reduced-motion) --- */
 
 
 
