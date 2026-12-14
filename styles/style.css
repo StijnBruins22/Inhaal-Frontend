@@ -157,6 +157,7 @@ h1, h2, h3, h4 {
 	font-family:var(--font-heading);
 	font-weight:900;
 	line-height:1.1;
+	overflow-wrap:break-word; /* lange woorden afbreken in plaats van buiten het scherm */
 }
 
 h1 {
@@ -165,7 +166,7 @@ h1 {
 }
 
 h2 {
-	font-size:2rem;
+	font-size:clamp(1.5rem, 7vw, 2rem); /* kleiner op een smal scherm */
 	text-transform:uppercase;
 }
 

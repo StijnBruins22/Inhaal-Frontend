@@ -117,17 +117,468 @@ main > section:first-child a:hover {
 }
 
 
+/* --- carrousels (trots, alle mogelijkheden, interessegebieden, ontmoet defensie) --- */
+/* Carrousel met alleen CSS.
+   Bron: CSS Carousel Configurator van Chrome (https://chrome.dev/carousel-configurator/).
+   De generator gebruikt classes; ik heb ze vervangen door selectors op mijn HTML
+   (de ul is de carrousel, elke li is een kaartje).
+   Swipen met scroll-snap werkt in alle browsers. De pijltjes (::scroll-button) en
+   bolletjes (::scroll-marker) zijn nieuw en werken alleen in Chrome en Edge.
+   In andere browsers kun je gewoon swipen of scrollen.
+   :is() is een korte schrijfwijze voor meerdere selectors tegelijk. */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) {
+	anchor-name:--carrousel; /* de pijltjes worden hieraan vastgemaakt */
+	anchor-scope:--carrousel; /* elke carrousel krijgt zijn eigen pijltjes */
+	display:grid;
+	grid-auto-flow:column; /* alle kaartjes naast elkaar */
+	grid-auto-columns:85%; /* elk kaartje 85% breed, zo zie je dat er meer komen */
+	gap:var(--space-m);
+	overflow-x:auto;
+	overscroll-behavior-x:contain;
+	scroll-snap-type:x mandatory; /* kaartjes klikken vast op hun plek */
+	scroll-marker-group:after; /* bolletjes onder de carrousel */
+
+	margin:0;
+	padding:0;
+
+	list-style:none;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li {
+	scroll-snap-align:center;
+}
+
+/* pijltjes (alleen Chrome en Edge) */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*) {
+	position:fixed;
+	position-anchor:--carrousel;
+	position-area:center;
+	position-visibility:always;
+
+	width:2.75rem;
+	height:2.75rem;
+	margin-inline:var(--space-s);
+
+	background-color:#43474a;
+	border:0;
+	border-radius:var(--radius-round);
+
+	font-size:1.25rem;
+	color:#ffffff;
+
+	cursor:pointer;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(left) {
+	justify-self:start;
+
+	content:"\2190" / "Vorige"; /* pijl naar links, voorgelezen als 'Vorige' */
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(right) {
+	justify-self:end;
+
+	content:"\2192" / "Volgende";
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):hover {
+	background-color:#5b5f62;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+	outline-offset:0.1875rem;
+}
+
+/* grijs als je aan het begin of eind bent */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):disabled {
+	opacity:0.4;
+
+	cursor:default;
+}
+
+/* bolletjes (alleen Chrome en Edge) */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-marker-group {
+	display:flex;
+	justify-content:center;
+	gap:var(--space-m);
+
+	margin-top:var(--space-l);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker {
+	content:"";
+
+	width:0.625rem;
+	height:0.625rem;
+
+	background-color:var(--color-border);
+	border-radius:var(--radius-round);
+}
+
+/* het bolletje van het kaartje dat je nu ziet */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker:target-current {
+	background-color:var(--color-text);
+}
+
+/* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li {
+	position:relative;
+	isolation:isolate; /* de foto en de donkere laag blijven achter de tekst */
+	display:flex;
+	flex-direction:column;
+	justify-content:flex-end; /* tekst onderaan */
+	align-items:flex-start;
+	overflow:hidden;
+
+	aspect-ratio:3 / 4;
+	padding:var(--space-l);
+
+	border-radius:var(--radius-m);
+
+	color:#ffffff; /* altijd wit, want de tekst staat op een foto */
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > img {
+	position:absolute;
+	inset:0;
+	z-index:-2;
+
+	width:100%;
+	height:100%;
+
+	object-fit:cover;
+}
+
+/* donkere laag onderaan, zodat de witte tekst leesbaar is */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li::before {
+	content:"";
+
+	position:absolute;
+	inset:0;
+	z-index:-1;
+
+	background:linear-gradient(transparent 35%, rgb(0 0 0 / 0.8));
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > :is(h3, h4) {
+	margin-bottom:var(--space-xs);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > p {
+	margin:0;
+}
+
+/* gele knop onderaan een kaartje */
+main > section:nth-of-type(3) section > ul > li > a {
+	margin-top:var(--space-m);
+	padding:var(--space-s) var(--space-l);
+
+	background-color:var(--color-accent);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	color:var(--color-on-accent);
+	text-decoration:none;
+}
+
+main > section:nth-of-type(3) section > ul > li > a:hover {
+	text-decoration:underline;
+}
+
+/* --- algemene ruimte rond de sections (na de hero) --- */
+main > section:not(:first-child) {
+	padding:var(--space-xl) var(--space-m);
+}
+
 /* --- trots --- */
+main > section:nth-of-type(2) h2 {
+	text-align:center;
+}
 
 /* --- alle mogelijkheden --- */
+/* ankerlinks als een rij ronde knoppen; op een smal scherm kun je de rij opzij schuiven */
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
+	display:flex;
+	gap:var(--space-s);
+	overflow-x:auto;
 
-/* --- vrouwen bij defensie --- */
+	margin:0 0 var(--space-l);
+	padding:var(--space-xs); /* ruimte voor de focusrand */
+
+	list-style:none;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a {
+	display:flex;
+	align-items:center;
+	gap:var(--space-s);
+
+	padding:var(--space-s) var(--space-m);
+
+	background-color:var(--color-surface);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	white-space:nowrap; /* de tekst van een knop niet afbreken */
+	text-decoration:none;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a:hover {
+	background-color:var(--color-accent);
+
+	color:var(--color-on-accent);
+}
+
+/* het aantal, bijvoorbeeld (5) */
+main > section:nth-of-type(3) > ul:first-of-type span {
+	font-weight:500;
+	color:var(--color-text-muted);
+}
+
+main > section:nth-of-type(3) > ul:first-of-type a:hover span {
+	color:inherit;
+}
+
+/* de 4 groepen */
+main > section:nth-of-type(3) section {
+	margin-top:var(--space-xl);
+}
+
+/* --- vrouwen bij defensie en keuzekompas --- */
+/* Op de echte site een video als achtergrond. Ik gebruik de foto als placeholder,
+   met de tekst eroverheen, net als in de hero. */
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) {
+	position:relative;
+	isolation:isolate;
+	display:flex;
+	flex-direction:column;
+	justify-content:flex-end;
+	align-items:flex-start;
+
+	min-height:85svh;
+
+	color:#ffffff;
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) > img {
+	position:absolute;
+	inset:0;
+	z-index:-2;
+
+	width:100%;
+	height:100%;
+
+	object-fit:cover;
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6))::before {
+	content:"";
+
+	position:absolute;
+	inset:0;
+	z-index:-1;
+
+	background:linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.75));
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) h2 {
+	text-transform:none;
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) > a {
+	padding:var(--space-m) var(--space-l);
+
+	background-color:var(--color-accent);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	color:var(--color-on-accent);
+	text-decoration:none;
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) > a:hover {
+	text-decoration:underline;
+}
+
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) > a:focus-visible {
+	outline-color:#ffac00;
+}
 
 /* --- interessegebieden --- */
+main > section:nth-of-type(5) {
+	background-color:var(--color-section);
+}
+
+/* kaartje: foto boven, tekst eronder */
+main > section:nth-of-type(5) > ul:last-of-type > li {
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	overflow:hidden;
+
+	padding-bottom:var(--space-l);
+
+	background-color:var(--color-surface);
+	border-radius:var(--radius-m);
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li > img {
+	order:-1; /* de foto bovenaan, ook al staat de h3 eerst in de HTML */
+
+	width:100%;
+	aspect-ratio:16 / 9;
+	margin-bottom:var(--space-m);
+
+	object-fit:cover;
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li > :is(h3, p) {
+	padding-inline:var(--space-l);
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li > a {
+	margin:var(--space-s) var(--space-l) 0;
+	padding:var(--space-s) var(--space-l);
+
+	background-color:var(--color-button-secondary);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	text-decoration:none;
+}
+
+/* de eerste knop is geel */
+main > section:nth-of-type(5) > ul:last-of-type > li > a:first-of-type {
+	background-color:var(--color-accent);
+
+	color:var(--color-on-accent);
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li > a:hover {
+	text-decoration:underline;
+}
 
 /* --- keuzekompas --- */
+/* zie 'vrouwen bij defensie en keuzekompas' hierboven */
 
 /* --- ontmoet defensie --- */
+main > section:nth-of-type(7) h2 {
+	text-align:center;
+}
+
+main > section:nth-of-type(7) > p {
+	text-align:center;
+}
+
+/* knop 'Alle evenementen' */
+main > section:nth-of-type(7) > a {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:var(--space-s);
+
+	width:fit-content;
+	margin:var(--space-xl) auto 0;
+	padding:var(--space-m) var(--space-l);
+
+	background-color:var(--color-accent);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	color:var(--color-on-accent);
+	text-decoration:none;
+}
+
+main > section:nth-of-type(7) > a:hover {
+	text-decoration:underline;
+}
+
+/* het aantal (180) in een rond labeltje */
+main > section:nth-of-type(7) > a span {
+	padding:0 var(--space-s);
+
+	background-color:var(--color-on-accent);
+	border-radius:var(--radius-round);
+
+	font-size:0.875rem;
+	color:var(--color-accent);
+}
 
 
 
