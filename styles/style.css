@@ -249,15 +249,252 @@ body > a:first-child:focus {
 /**********/
 /* HEADER */
 /**********/
+/* De header is altijd donker, net als op de echte site.
+   Daarom krijgt hij zijn eigen kleuren, ook in het lichte thema. */
+header {
+	--color-text:#ffffff;
+	--color-text-muted:#c4c7cb;
+	--color-surface:#2f3436;
+	--color-focus:#ffac00;
+
+	position:relative;
+	z-index:20;
+	display:flex;
+	align-items:center;
+	gap:var(--space-s);
+
+	min-height:5rem;
+	padding-inline:var(--space-m);
+
+	background-color:#191d1f;
+
+	color:var(--color-text);
+}
+
 /* --- logo --- */
+/* precies in het midden van de header */
+header > a:first-of-type {
+	position:absolute;
+	top:0;
+	left:50%;
+	transform:translateX(-50%);
+}
+
+header > a:first-of-type img {
+	width:7.5rem;
+}
+
+/* --- ronde icoonknoppen (menu, gebruikersmenu, zoeken) --- */
+header summary,
+header > a:last-of-type {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+
+	width:2.75rem; /* 44px: groot genoeg om met je vinger te raken */
+	height:2.75rem;
+
+	border-radius:var(--radius-round);
+
+	list-style:none; /* haalt het driehoekje van summary weg */
+}
+
+header summary::-webkit-details-marker {
+	display:none; /* het driehoekje in Safari */
+}
+
+header summary:hover,
+header > a:last-of-type:hover {
+	background-color:var(--color-surface);
+}
+
+/* de iconen zijn zwart, invert maakt ze wit */
+header summary img,
+header > a:last-of-type img {
+	width:1.25rem;
+
+	filter:invert(1);
+}
+
+/* de woorden Menu, Gebruikersmenu en Zoeken: onzichtbaar, maar een schermlezer leest ze nog wel voor */
+header summary span,
+header > a:last-of-type span {
+	position:absolute;
+	overflow:hidden;
+	clip-path:inset(50%);
+
+	width:1px;
+	height:1px;
+
+	white-space:nowrap;
+}
+
+/* een kruisje in plaats van het menu-icoon als het menu open is */
+header > details[open] > summary img {
+	display:none;
+}
+
+header > details[open] > summary::before {
+	content:"\2715";
+
+	font-size:1.25rem;
+}
 
 /* --- hoofdmenu (details en summary) --- */
+/* het menu links, de andere twee knoppen rechts */
+header > details:first-of-type {
+	margin-right:auto;
+}
+
+/* het open menu vult het scherm onder de header */
+header > details:first-of-type > nav {
+	position:absolute;
+	top:100%;
+	left:0;
+	right:0;
+	overflow-y:auto;
+
+	height:calc(100dvh - 5rem); /* dvh: de hoogte van het scherm */
+	padding:var(--space-l) var(--space-m) var(--space-xl);
+
+	background-color:#24282b;
+}
+
+header nav ul {
+	margin:0;
+	padding:0;
+
+	list-style:none;
+}
+
+header nav a {
+	text-decoration:none;
+}
+
+header nav a:hover {
+	text-decoration:underline;
+}
+
+/* Vacatures, Opleidingen, Ontdek Defensie */
+header nav > ul > li > details > summary {
+	justify-content:space-between;
+
+	width:100%;
+	height:auto;
+	padding:var(--space-m) var(--space-s);
+
+	border-radius:var(--radius-m);
+
+	font-size:1.375rem;
+	font-weight:700;
+}
+
+/* rond pijltje rechts */
+header nav > ul > li > details > summary::after {
+	content:"";
+
+	width:2.5rem;
+	height:2.5rem;
+
+	background:var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M5.9 3.3a1 1 0 0 1 1.5-1.3l4.7 5.3a1 1 0 0 1 0 1.3l-4.7 5.4a1 1 0 0 1-1.5-1.3L10 8z'/%3E%3C/svg%3E") center / 1rem no-repeat;
+	border-radius:var(--radius-round);
+
+	transition:transform 0.2s;
+}
+
+/* het pijltje draait naar beneden als de la open is */
+header nav > ul > li > details[open] > summary::after {
+	transform:rotate(90deg);
+}
 
 /* --- submenu's en menukaartjes --- */
+header nav details > ul {
+	display:grid;
+	gap:var(--space-l);
+
+	padding:var(--space-s) var(--space-s) var(--space-l);
+}
+
+/* groepsnaam, bijvoorbeeld 'Type vacatures' */
+header nav details > ul > li {
+	font-weight:700;
+	color:var(--color-text-muted);
+}
+
+/* links in een groep */
+header nav details > ul > li > ul {
+	display:grid;
+	gap:var(--space-xs);
+
+	margin-top:var(--space-s);
+}
+
+header nav details > ul > li > ul a {
+	display:block;
+
+	padding-block:var(--space-xs);
+
+	font-size:1.125rem;
+	font-weight:500;
+	color:var(--color-text);
+}
+
+/* menukaartjes */
+header nav details > ul > li > img {
+	margin-block:var(--space-s);
+
+	border-radius:var(--radius-m);
+}
+
+header nav details > ul > li > p {
+	margin-block:0 var(--space-s);
+
+	font-weight:500;
+}
+
+header nav details > ul > li > p strong {
+	font-size:1.125rem;
+	color:var(--color-text);
+}
+
+header nav details > ul > li > a {
+	font-weight:700;
+	color:var(--color-text);
+	text-decoration:underline;
+}
 
 /* --- gebruikersmenu --- */
+header > details:last-of-type > ul {
+	position:absolute;
+	top:100%;
+	right:var(--space-m);
+
+	min-width:14rem;
+	margin:0;
+	padding:var(--space-s);
+
+	background-color:var(--color-surface);
+	border-radius:var(--radius-m);
+
+	list-style:none;
+}
+
+header > details:last-of-type a {
+	display:block;
+
+	padding:var(--space-s) var(--space-m);
+
+	border-radius:var(--radius-s);
+
+	text-decoration:none;
+}
+
+header > details:last-of-type a:hover {
+	background-color:#3b4044;
+}
 
 /* --- zoeken --- */
+/* zie 'ronde icoonknoppen' hierboven */
 
 
 
@@ -266,11 +503,98 @@ body > a:first-child:focus {
 /**********/
 /* FOOTER */
 /**********/
+/* De footer is altijd donker, net als de header. */
+footer {
+	--color-text:#ffffff;
+	--color-text-muted:#c4c7cb;
+	--color-border:#4f5357;
+	--color-surface:#2f3436;
+	--color-focus:#ffac00;
+
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	gap:var(--space-l);
+
+	padding:var(--space-xl) var(--space-m);
+
+	background-color:#191d1f;
+
+	text-align:center;
+	color:var(--color-text);
+}
+
+footer ul {
+	margin:0;
+	padding:0;
+
+	list-style:none;
+}
+
+footer p {
+	margin:0;
+
+	color:var(--color-text-muted);
+}
+
 /* --- vraag stellen --- */
+footer > a:first-child {
+	padding:var(--space-m) var(--space-l);
+
+	border:0.0625rem solid var(--color-border);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	text-decoration:none;
+}
+
+footer > a:first-child:hover {
+	background-color:var(--color-surface);
+}
 
 /* --- social media --- */
+footer nav[aria-label="Social media"] {
+	width:100%;
+	max-width:24rem;
+}
+
+footer nav[aria-label="Social media"] ul {
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:var(--space-s);
+}
+
+footer nav[aria-label="Social media"] a {
+	display:block;
+
+	padding:var(--space-m);
+
+	border:0.0625rem solid var(--color-border);
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	text-decoration:none;
+}
+
+footer nav[aria-label="Social media"] a:hover {
+	background-color:var(--color-surface);
+}
 
 /* --- juridische links --- */
+footer nav[aria-label="Juridische informatie"] ul {
+	display:grid;
+	gap:var(--space-m);
+}
+
+footer nav[aria-label="Juridische informatie"] a {
+	color:var(--color-text-muted);
+	text-decoration:none;
+}
+
+footer nav[aria-label="Juridische informatie"] a:hover {
+	color:var(--color-text);
+	text-decoration:underline;
+}
 
 
 
