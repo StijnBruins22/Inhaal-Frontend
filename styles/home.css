@@ -290,7 +290,7 @@ main > section:first-child a:hover {
 	align-items:flex-start;
 	overflow:hidden;
 
-	aspect-ratio:3 / 4;
+	aspect-ratio:2 / 3;
 	padding:var(--space-l);
 
 	border-radius:var(--radius-m);
