@@ -367,6 +367,10 @@ main > section:not(:first-child) {
 }
 
 /* --- trots --- */
+main > section:nth-of-type(2) {
+	background-color:var(--color-surface);
+}
+
 main > section:nth-of-type(2) h2 {
 	text-align:center;
 }
@@ -539,6 +543,10 @@ main > section:nth-of-type(5) > ul:last-of-type > li > a:hover {
 /* zie 'vrouwen bij defensie en keuzekompas' hierboven */
 
 /* --- ontmoet defensie --- */
+main > section:nth-of-type(7) {
+	background-color:var(--color-surface);
+}
+
 main > section:nth-of-type(7) h2 {
 	text-align:center;
 }
