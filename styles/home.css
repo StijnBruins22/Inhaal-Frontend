@@ -363,7 +363,7 @@ main > section:nth-of-type(3) section > ul > li > a:hover {
 
 /* --- algemene ruimte rond de sections (na de hero) --- */
 main > section:not(:first-child) {
-	padding:var(--space-xl) var(--space-m);
+	padding:4.5rem 1.25rem;
 }
 
 /* --- trots --- */
@@ -432,6 +432,7 @@ main > section:nth-of-type(3) section {
 	align-items:flex-start;
 
 	min-height:85svh;
+	padding:var(--space-xl) 1.25rem;
 
 	color:#ffffff;
 }
