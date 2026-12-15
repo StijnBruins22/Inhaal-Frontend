@@ -340,7 +340,7 @@ main > section:first-child a:hover {
 	inset:0;
 	z-index:-1;
 
-	background:linear-gradient(transparent 35%, rgb(0 0 0 / 0.8));
+	background:linear-gradient(transparent, rgb(0 0 0 / 0.54) 50%, rgb(0 0 0 / 0.66)); /* zoals de echte site */
 }
 
 :is(
