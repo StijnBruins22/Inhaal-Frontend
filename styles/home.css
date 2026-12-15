@@ -137,7 +137,7 @@ main > section:first-child a:hover {
 	display:grid;
 	grid-auto-flow:column; /* alle kaartjes naast elkaar */
 	grid-auto-columns:85%; /* elk kaartje 85% breed, zo zie je dat er meer komen */
-	gap:1.25rem; 
+	gap:1.25rem;
 	overflow-x:auto;
 	overscroll-behavior-x:contain;
 	scroll-snap-type:x mandatory; /* kaartjes klikken vast op hun plek */
@@ -293,7 +293,7 @@ main > section:first-child a:hover {
 	aspect-ratio:2 / 3;
 	padding:var(--space-l);
 
-	border-radius:var(--radius-m);
+	border-radius:0.1875rem; /* 3px bijna rechte hoeken zoals op de echte site */
 
 	color:#ffffff; /* altijd wit, want de tekst staat op een foto */
 }
@@ -505,7 +505,7 @@ main > section:nth-of-type(5) > ul:last-of-type > li {
 	padding-bottom:var(--space-l);
 
 	background-color:var(--color-surface);
-	border-radius:var(--radius-m);
+	border-radius:0.1875rem /* 3px, bijna rechte hoeken zoals op de echte site */
 }
 
 main > section:nth-of-type(5) > ul:last-of-type > li > img {
