@@ -137,7 +137,7 @@ main > section:first-child a:hover {
 	display:grid;
 	grid-auto-flow:column; /* alle kaartjes naast elkaar */
 	grid-auto-columns:85%; /* elk kaartje 85% breed, zo zie je dat er meer komen */
-	gap:var(--space-m);
+	gap:1.25rem; 
 	overflow-x:auto;
 	overscroll-behavior-x:contain;
 	scroll-snap-type:x mandatory; /* kaartjes klikken vast op hun plek */
