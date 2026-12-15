@@ -115,6 +115,8 @@
 	--space-m:1rem;
 	--space-l:1.5rem;
 	--space-xl:2.5rem;
+	--space-gutter:1.25rem; /* 20px: de ruimte aan de zijkant van de pagina, gemeten op de echte site */
+	--space-section:4.5rem; /* 72px: de ruimte boven en onder een section, gemeten op de echte site */
 
 	/* vormen */
 	--radius-s:0.3125rem;
@@ -270,6 +272,7 @@ header {
 	--color-text-muted:#c4c7cb;
 	--color-surface:#2f3436;
 	--color-focus:#ffac00;
+	--color-menu:#202427; /* de achtergrond van het open menu en het gebruikersmenu */
 
 	position:relative;
 	z-index:20;
@@ -371,12 +374,12 @@ header > details:first-of-type > nav {
 	height:calc(100dvh - 5rem); /* dvh: de hoogte van het scherm */
 	padding:3.5rem 0.5rem 2.5rem; /* 56px boven, 8px opzij, zoals de echte site */
 
-	background-color:#202427; /* zelfde kleur als het gebruikersmenu, zoals de echte site */
+	background-color:var(--color-menu);
 }
 
 /* als het menu open is, is de header even donker als het menu, zoals de echte site */
 header:has(> details:first-of-type[open]) {
-	background-color:#202427;
+	background-color:var(--color-menu);
 }
 
 /* en het gebruikersmenu verdwijnt zolang het menu open is */
@@ -506,7 +509,7 @@ header > details:last-of-type > ul {
 	margin:0;
 	padding:1rem 1rem 1.5rem; /* 16px, onder 24px */
 
-	background-color:#202427;
+	background-color:var(--color-menu);
 	border-radius:2rem;
 
 	list-style:none;
@@ -577,7 +580,7 @@ footer {
 	align-items:center;
 	gap:3rem; /* 48px tussen de onderdelen */
 
-	padding:5rem 1.25rem; /* 80px boven en onder, 20px opzij, zoals de echte site */
+	padding:5rem var(--space-gutter); /* 80px boven en onder, 20px opzij, zoals de echte site */
 
 	background-color:#191d1f;
 

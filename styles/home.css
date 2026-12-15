@@ -1,13 +1,516 @@
 /* Opmaak die alleen op de homepage (index.html) voorkomt.
-   De gedeelde opmaak (kleuren, header, footer) staat in style.css. */
+   De gedeelde opmaak (kleuren, ruimtes, header, footer) staat in style.css.
+
+   Volgorde in dit bestand:
+   1. iconen
+   2. de onderdelen die op meer plekken terugkomen (carrousel, kaartjes, tabbalk, verborgen tekst)
+   3. de sections van boven naar beneden
+   4. responsive
+
+   Alle maten zijn gemeten op werkenbijdefensie.nl (375px breed).
+   Bij losse getallen staat in het commentaar hoeveel pixels het is. */
+
+
+
+
+
+/***********/
+/* ICONEN */
+/***********/
+/* De iconen van de echte site, als SVG in de CSS (een "data-URI"), zodat er geen losse bestanden nodig zijn.
+   Een SVG in de CSS kan geen variabele als kleur gebruiken. Daarom staat elk icoon er in de kleur die nodig is:
+   donker voor het lichte thema, wit voor het donkere thema, en een vage versie (20%) voor uitgeschakelde pijltjes. */
+:root {
+	/* play-knop: wit (hero) en donker (op de gele knop bij trots) */
+	--icoon-play-wit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
+	--icoon-play-donker:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
+
+	/* pijl (carrousels) */
+	--icoon-pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--icoon-pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--icoon-pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--icoon-pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+
+	/* punthaak < en > (carrousel interessegebieden en tabbalk) */
+	--icoon-punthaak-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+	--icoon-punthaak-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--icoon-punthaak-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+	--icoon-punthaak-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+}
+
+/* in het donkere thema: dezelfde iconen in wit */
+@media (prefers-color-scheme:dark) {
+	:root {
+		--icoon-pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--icoon-pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--icoon-pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--icoon-pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+
+		--icoon-punthaak-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+		--icoon-punthaak-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--icoon-punthaak-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+		--icoon-punthaak-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	}
+}
+
+
+
+
+
+/****************************/
+/* ONDERDELEN DIE TERUGKOMEN */
+/****************************/
+/* --- carrousel (trots, alle mogelijkheden, interessegebieden, ontmoet defensie) --- */
+/* Carrousel met alleen CSS.
+   Bron: CSS Carousel Configurator van Chrome (https://chrome.dev/carousel-configurator/).
+   De generator gebruikt classes; ik heb ze vervangen door selectors op mijn HTML
+   (de ul is de carrousel, elke li is een kaartje).
+   Swipen met scroll-snap werkt in alle browsers. De pijltjes (::scroll-button) en
+   bolletjes (::scroll-marker) zijn nieuw en werken alleen in Chrome en Edge.
+   In andere browsers kun je gewoon swipen of scrollen.
+   :is() is een korte schrijfwijze voor meerdere selectors tegelijk.
+   Bij interessegebieden is de carrousel de tweede lijst (ul + ul); de eerste is de tabbalk. */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+) {
+	/* welke iconen de pijltjes krijgen (bij interessegebieden anders, zie daar) */
+	--pijl-links:var(--icoon-pijl-links);
+	--pijl-rechts:var(--icoon-pijl-rechts);
+	--pijl-links-vaag:var(--icoon-pijl-links-vaag);
+	--pijl-rechts-vaag:var(--icoon-pijl-rechts-vaag);
+
+	anchor-name:--carrousel; /* de pijltjes worden hieraan vastgemaakt */
+	anchor-scope:--carrousel; /* elke carrousel krijgt zijn eigen pijltjes */
+	display:grid;
+	grid-auto-flow:column; /* alle kaartjes naast elkaar */
+	grid-auto-columns:100%; /* één kaartje per keer; de breedte hangt af van de padding hieronder */
+	gap:var(--space-gutter); /* 20px tussen de kaartjes */
+	overflow-x:auto;
+	overscroll-behavior-x:contain;
+	scroll-snap-type:x mandatory; /* kaartjes klikken vast op hun plek */
+	scroll-marker-group:after; /* bolletjes onder de carrousel */
+
+	margin:0;
+	padding:0;
+
+	list-style:none;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+) > li {
+	scroll-snap-align:center;
+}
+
+/* Trots, Mogelijkheden en Ontmoet: de carrousel loopt door tot de rand van het scherm,
+   en het kaartje begint 30px van de rand, zoals de echte site.
+   Een kaartje is dan 315px breed op een telefoon. */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) {
+	margin-inline:calc(-1 * var(--space-gutter)); /* over de ruimte van de section heen, tot de rand van het scherm */
+	padding-inline:1.875rem; /* 30px */
+	scroll-padding-inline:1.875rem; /* bij het vastklikken rekening houden met die 30px */
+}
+
+/* bolletjes (alleen Chrome en Edge): een rij in het midden onder de carrousel */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-marker-group {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:0.75rem; /* 12px tussen de bolletjes */
+
+	margin-top:4.375rem; /* 70px: zo staan de bolletjes op één lijn met de pijlen, die 50px onder het kaartje staan */
+	margin-bottom:0.75rem;
+}
+
+/* elk bolletje: een vak van 16px met een stip van 8px in het midden */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker {
+	content:"";
+
+	width:0.5rem; /* 8px + 2 x 4px rand = 16px */
+	height:0.5rem;
+
+	background-color:var(--color-text-muted); /* grijze stip van 8px */
+	background-clip:padding-box; /* de kleur komt niet onder de rand */
+	border:0.25rem solid transparent; /* onzichtbare rand van 4px, samen 16px */
+	border-radius:var(--radius-round);
+
+	cursor:pointer;
+}
+
+/* het bolletje van het kaartje dat je nu ziet: een ring */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker:target-current {
+	background-color:transparent;
+	border-color:var(--color-text); /* ring van 4px */
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker:focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+	outline-offset:0.125rem;
+}
+
+/* pijltjes (alleen Chrome en Edge): pillen links en rechts onder de carrousel, op één lijn met de bolletjes */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*) {
+	position:fixed;
+	position-anchor:--carrousel;
+	position-area:bottom center;
+	position-visibility:always;
+
+	width:4rem; /* 64px */
+	height:2.5rem; /* 40px */
+	margin-top:3.125rem; /* 50px onder het kaartje */
+	margin-inline:1.875rem; /* 30px van de rand, gelijk met de kaartjes */
+
+	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
+	background-position:center;
+	background-size:1.5rem; /* icoon van 24px */
+	background-repeat:no-repeat;
+	border:0;
+	border-radius:var(--radius-round);
+
+	cursor:pointer;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(left) {
+	justify-self:start; /* links onder de carrousel */
+
+	content:"" / "Vorige"; /* geen zichtbare tekst, wel voorgelezen als 'Vorige' */
+	background-image:var(--pijl-links);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(right) {
+	justify-self:end; /* rechts onder de carrousel */
+
+	content:"" / "Volgende";
+	background-image:var(--pijl-rechts);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):hover {
+	background-color:color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+	outline-offset:0.1875rem;
+}
+
+/* aan het begin of eind: het pijltje wordt vaag, zoals de echte site */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(*):disabled {
+	cursor:default;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(left):disabled {
+	background-image:var(--pijl-links-vaag);
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul + ul,
+	main > section:nth-of-type(7) > ul
+)::scroll-button(right):disabled {
+	background-image:var(--pijl-rechts-vaag);
+}
+
+/* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li {
+	position:relative;
+	isolation:isolate; /* de foto en de donkere laag blijven achter de tekst */
+	display:flex;
+	flex-direction:column;
+	justify-content:flex-end; /* tekst onderaan */
+	align-items:flex-start;
+	overflow:hidden;
+
+	aspect-ratio:2 / 3;
+	padding:var(--space-gutter); /* 20px */
+
+	border-radius:0.1875rem; /* 3px, bijna rechte hoeken */
+
+	color:#ffffff; /* altijd wit, want de tekst staat op een foto */
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > img {
+	position:absolute;
+	inset:0;
+	z-index:-2;
+
+	width:100%;
+	height:100%;
+
+	object-fit:cover;
+}
+
+/* donkere laag, zodat de witte tekst leesbaar is */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li::before {
+	content:"";
+
+	position:absolute;
+	inset:0;
+	z-index:-1;
+
+	background:linear-gradient(transparent, rgb(0 0 0 / 0.54) 50%, rgb(0 0 0 / 0.66));
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > :is(h3, h4) {
+	margin-bottom:var(--space-xs); /* 4px */
+
+	font-family:var(--font-body); /* de gewone letter */
+	font-size:1.375rem; /* 22px */
+	font-weight:600;
+	line-height:1.2;
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(7) > ul
+) > li > p {
+	margin:0;
+}
+
+/* --- verborgen tekst voor screenreaders --- */
+/* Je ziet alleen een korte tekst (of een icoon), maar een screenreader leest de hele tekst voor,
+   bijvoorbeeld "Bekijk vacatures voor reservisten". Zo weet iemand met een screenreader welke knop welke is.
+   Ik gebruik hier een span, omdat ik een stukje tekst binnen de link nodig heb. */
+:is(
+	main > section:nth-of-type(2) > ul > li:first-child > a,
+	main > section:nth-of-type(3) section > ul > li > a,
+	main > section:nth-of-type(5) > ul + ul > li > a
+) > span {
+	position:absolute;
+	overflow:hidden;
+	clip-path:inset(50%); /* onzichtbaar, maar een screenreader leest het wel */
+
+	width:1px;
+	height:1px;
+
+	white-space:nowrap;
+}
+
+/* de verborgen span blijft binnen de knop, anders schuift hij buiten het scherm */
+:is(
+	main > section:nth-of-type(3) section > ul > li > a,
+	main > section:nth-of-type(5) > ul + ul > li > a
+) {
+	position:relative;
+}
+
+/* --- tabbalk (alle mogelijkheden en interessegebieden) --- */
+/* Op de echte site zijn dit tabbladen met JavaScript. Ik gebruik ankerlinks naar de groepen.
+   De rij ziet eruit als één grote pil; op een smal scherm kun je hem opzij schuiven. */
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
+	anchor-name:--tabbalk; /* de pijltjes worden hieraan vastgemaakt */
+	anchor-scope:--tabbalk;
+	display:flex;
+	gap:0.75rem; /* 12px tussen de knoppen */
+	overflow-x:auto;
+	scrollbar-width:none; /* geen schuifbalk, zoals de echte site */
+
+	margin:0 0 1.25rem; /* 20px onder de balk */
+	padding:0.625rem; /* 10px */
+
+	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
+	border-radius:var(--radius-round);
+
+	list-style:none;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a {
+	display:flex;
+	align-items:center;
+	gap:var(--space-s); /* 8px tussen bolletje, tekst en aantal */
+
+	min-height:2.5rem; /* 40px */
+	padding:0 var(--space-m); /* 16px opzij */
+
+	border-radius:var(--radius-round);
+
+	font-weight:700;
+	white-space:nowrap; /* de tekst van een knop niet afbreken */
+	text-decoration:none;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a:hover {
+	background-color:color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+/* de actieve knop: geel met een bolletje ervoor.
+   Zonder JavaScript weet de browser welke groep je hebt gekozen via :target (het #-deel in de adresbalk).
+   Met :has() kijk ik welk element het doel is, en maak ik de link ernaartoe geel.
+   Heb je nog niets gekozen, dan is de eerste knop geel, net als op de echte site.
+   De variabele --bolletje zet het bolletje aan (zie hieronder). */
+main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a,
+main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"],
+main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"],
+main > section:nth-of-type(3):has(#opleidingen:target) a[href="#opleidingen"],
+main > section:nth-of-type(3):has(#ontdekken:target) a[href="#ontdekken"],
+main > section:nth-of-type(5):not(:has(:target)) > ul:first-of-type > li:first-child a,
+main > section:nth-of-type(5):has(#techniek:target) a[href="#techniek"],
+main > section:nth-of-type(5):has(#digitaal:target) a[href="#digitaal"],
+main > section:nth-of-type(5):has(#ondersteuning:target) a[href="#ondersteuning"],
+main > section:nth-of-type(5):has(#zorg:target) a[href="#zorg"],
+main > section:nth-of-type(5):has(#gevechtseenheden:target) a[href="#gevechtseenheden"],
+main > section:nth-of-type(5):has(#in-de-lucht:target) a[href="#in-de-lucht"],
+main > section:nth-of-type(5):has(#op-het-water:target) a[href="#op-het-water"],
+main > section:nth-of-type(5):has(#beveiliging:target) a[href="#beveiliging"] {
+	--bolletje:block;
+
+	background-color:var(--color-accent);
+
+	color:var(--color-on-accent);
+}
+
+/* het bolletje van 6px: alleen zichtbaar als --bolletje aan staat (bij de actieve knop) */
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a::before {
+	content:"";
+
+	display:var(--bolletje, none);
+	width:0.375rem; /* 6px */
+	height:0.375rem;
+
+	background-color:currentColor;
+	border-radius:var(--radius-round);
+}
+
+/* pijltjes in de tabbalk (alleen Chrome en Edge): een punthaak met een vervaging ervoor.
+   Aan het begin of eind van de rij verdwijnt het pijltje.
+   --balk-onder is de kleur van de section, die zetten de sections zelf (zie hieronder). */
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*) {
+	position:fixed;
+	position-anchor:--tabbalk;
+	position-area:center;
+	position-visibility:always;
+	align-self:center;
+
+	width:4.625rem; /* 32px vervaging + 32px knop + 10px rand */
+	height:100%; /* even hoog als de balk, zodat er niets langs het pijltje piept */
+
+	border:0;
+
+	cursor:pointer;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(left) {
+	justify-self:start;
+
+	content:"" / "Naar links";
+	background:var(--icoon-punthaak-links) 1.125rem center / 1rem no-repeat, linear-gradient(to left, transparent, color-mix(in srgb, var(--color-text) 10%, var(--balk-onder)) 55%);
+	border-radius:var(--radius-round) 0 0 var(--radius-round);
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(right) {
+	justify-self:end;
+
+	content:"" / "Naar rechts";
+	background:var(--icoon-punthaak-rechts) right 1.125rem center / 1rem no-repeat, linear-gradient(to right, transparent, color-mix(in srgb, var(--color-text) 10%, var(--balk-onder)) 55%);
+	border-radius:0 var(--radius-round) var(--radius-round) 0;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*):disabled {
+	visibility:hidden;
+}
+
+:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*):focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+}
 
 
 
 
 
 /************/
-/* HOMEPAGE */
+/* SECTIONS */
 /************/
+/* --- algemeen: ruimte rond de sections (na de hero) en onder de koppen --- */
+main > section:not(:first-child) {
+	padding:var(--space-section) var(--space-gutter); /* 72px boven en onder, 20px opzij */
+}
+
+main > section:not(:first-child) h2 {
+	margin-bottom:2rem; /* 32px */
+}
+
 /* --- hero --- */
 /* Op de echte site staat de header bovenop een video die het hele scherm vult.
    Ik gebruik een foto als placeholder en leg de header er doorzichtig overheen. */
@@ -31,10 +534,10 @@ main > section:first-child {
 	flex-direction:column;
 	justify-content:center;
 	align-items:center;
-	gap:0.75rem; /* 12px tussen de knoppen en de video-knop, zoals de echte site */
+	gap:0.75rem; /* 12px tussen de knoppen en de video-knop */
 
-	min-height:90svh; /* 90% van de hoogte van het scherm, zoals de echte site */
-	padding:5rem 1.25rem; /* boven en onder even veel, zodat alles echt in het midden staat; 5rem is de hoogte van de header */
+	min-height:90svh; /* 90% van de hoogte van het scherm */
+	padding:5rem var(--space-gutter); /* boven en onder even veel, zodat alles echt in het midden staat; 5rem is de hoogte van de header */
 
 	text-align:center;
 	color:var(--color-text);
@@ -74,7 +577,7 @@ main > section:first-child ul {
 	display:flex;
 	flex-wrap:wrap;
 	justify-content:center;
-	gap:0.75rem; /* 12px, zoals de echte site */
+	gap:0.75rem; /* 12px */
 
 	margin:0;
 	padding:0;
@@ -87,14 +590,18 @@ main > section:first-child a {
 	display:inline-flex;
 	align-items:center; /* tekst in het midden van de knop */
 
-	min-height:3.5rem; /* 56px, zoals de echte site */
-	padding:0 var(--space-l);
+	min-height:3.5rem; /* 56px */
+	padding:0 var(--space-l); /* 24px opzij */
 
 	border-radius:var(--radius-round);
 
-	font-size:1.25rem; /* 20px, zoals de echte site */
+	font-size:1.25rem; /* 20px */
 	font-weight:700;
 	text-decoration:none;
+}
+
+main > section:first-child a:hover {
+	text-decoration:underline;
 }
 
 /* Vacatures: geel */
@@ -109,400 +616,98 @@ main > section:first-child li:last-child a {
 	background-color:#43474a;
 }
 
-/* Bekijk video op YouTube: alleen een rand */
+/* Bekijk video op YouTube: een grijze rand en een play-icoon */
 main > section:first-child > a {
-	gap:var(--space-s); /* ruimte tussen het icoon en de tekst */
+	gap:var(--space-s); /* 8px tussen het icoon en de tekst */
 
-	border:0.1875rem solid rgb(79 83 87 / 0.79); /* 3px grijs, zoals de echte site */
+	border:0.1875rem solid rgb(79 83 87 / 0.79); /* 3px grijs */
 }
 
-/* wit play-icoontje voor de tekst, zoals de echte site.
-   Het icoon is een achtergrondplaatje (SVG), zo leest een screenreader het niet voor. */
+/* het icoon is een achtergrondplaatje, zo leest een screenreader het niet voor */
 main > section:first-child > a::before {
 	content:"";
 
 	width:1.5rem; /* 24px */
 	height:1.5rem;
 
-	background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E") center / contain no-repeat;
+	background:var(--icoon-play-wit) center / contain no-repeat;
 }
 
-main > section:first-child a:hover {
-	text-decoration:underline;
+/* --- trots --- */
+main > section:nth-of-type(2) {
+	background-color:var(--color-surface);
 }
 
+main > section:nth-of-type(2) h2 {
+	margin-bottom:3.5rem; /* 56px tussen de kop en de kaartjes */
 
-/* --- carrousels (trots, alle mogelijkheden, interessegebieden, ontmoet defensie) --- */
-/* Carrousel met alleen CSS.
-   Bron: CSS Carousel Configurator van Chrome (https://chrome.dev/carousel-configurator/).
-   De generator gebruikt classes; ik heb ze vervangen door selectors op mijn HTML
-   (de ul is de carrousel, elke li is een kaartje).
-   Swipen met scroll-snap werkt in alle browsers. De pijltjes (::scroll-button) en
-   bolletjes (::scroll-marker) zijn nieuw en werken alleen in Chrome en Edge.
-   In andere browsers kun je gewoon swipen of scrollen.
-   :is() is een korte schrijfwijze voor meerdere selectors tegelijk. */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) {
-	anchor-name:--carrousel; /* de pijltjes worden hieraan vastgemaakt */
-	anchor-scope:--carrousel; /* elke carrousel krijgt zijn eigen pijltjes */
+	text-align:center;
+}
+
+/* eerste kaartje: ruimte links voor de play-knop */
+main > section:nth-of-type(2) > ul > li:first-child {
+	padding-left:calc(var(--space-gutter) + 3.5rem + 0.75rem); /* rand (20px) + knop (56px) + 12px ruimte = 88px */
+}
+
+/* gele ronde play-knop linksonder.
+   Op de echte site opent hij een video (JavaScript); bij mij is het een link naar YouTube. */
+main > section:nth-of-type(2) > ul > li:first-child > a {
+	position:absolute;
+	bottom:var(--space-gutter); /* 20px */
+	left:var(--space-gutter);
+
+	width:3.5rem; /* 56px */
+	height:3.5rem;
+
+	background:var(--color-accent) var(--icoon-play-donker) center / 1.5rem no-repeat;
+	border-radius:var(--radius-round);
+}
+
+main > section:nth-of-type(2) > ul > li:first-child > a:hover {
+	background-color:#ffffff;
+}
+
+/* --- alle mogelijkheden --- */
+main > section:nth-of-type(3) {
+	--balk-onder:var(--color-background); /* de kleur van de section, voor het vervagen in de tabbalk */
+}
+
+main > section:nth-of-type(3) > p {
+	margin-bottom:3.5rem; /* 56px tussen de tekst en de tabbalk */
+}
+
+/* het aantal in de tabbalk, bijvoorbeeld 5: wit in een donker rondje */
+main > section:nth-of-type(3) > ul:first-of-type span {
 	display:grid;
-	grid-auto-flow:column; /* alle kaartjes naast elkaar */
-	grid-auto-columns:85%; /* elk kaartje 85% breed, zo zie je dat er meer komen */
-	gap:1.25rem;
-	overflow-x:auto;
-	overscroll-behavior-x:contain;
-	scroll-snap-type:x mandatory; /* kaartjes klikken vast op hun plek */
-	scroll-marker-group:after; /* bolletjes onder de carrousel */
+	place-items:center; /* het cijfer precies in het midden */
 
-	margin:0;
-	padding:0;
+	min-width:1.1875rem; /* 19px */
+	height:1rem; /* 16px */
+	padding:0 0.375rem; /* 6px opzij */
+	box-sizing:border-box;
 
-	list-style:none;
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) > li {
-	scroll-snap-align:center;
-}
-
-/* Trots, Mogelijkheden en Ontmoet: de carrousel loopt door tot de rand van het scherm,
-   en het kaartje begint 30px van de rand, zoals de echte site */
-:is(
-	main > section:nth-of-type(2) > ul:only-of-type,
-	main > section:nth-of-type(3) section > ul:only-of-type,
-	main > section:nth-of-type(7) > ul:only-of-type
-) {
-	/* :only-of-type: er staat maar één ul in deze sections; het maakt de selector sterker dan die van het carrouselblok */
-	grid-auto-columns:100%; /* 315px op een telefoon: de breedte min 2 x 30px */
-
-	margin-inline:-1.25rem; /* over de ruimte van de section heen, tot de rand van het scherm */
-	padding-inline:1.875rem; /* 30px */
-	scroll-padding-inline:1.875rem; /* bij het vastklikken rekening houden met die 30px */
-}
-
-/* bolletjes (alleen Chrome en Edge): een rij in het midden onder de carrousel */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-marker-group {
-	display:flex;
-	justify-content:center;
-	align-items:center;
-	gap:0.75rem; /* 12px tussen de bolletjes */
-
-	margin-top:4.375rem; /* zo staan de bolletjes op één lijn met de pijlen, die 50px onder het kaartje staan */
-	margin-bottom:0.75rem;
-}
-
-/* elk bolletje: een vak van 16px met een stip van 8px in het midden */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) > li::scroll-marker {
-	content:"";
-
-	width:0.5rem; /* 8px + 2 x 4px rand = 16px */
-	height:0.5rem;
-
-	background-color:var(--color-text-muted); /* grijze stip van 8px */
-	background-clip:padding-box; /* de kleur komt niet onder de rand */
-	border:0.25rem solid transparent; /* onzichtbare rand van 4px, samen 16px */
+	background-color:#191d1f;
 	border-radius:var(--radius-round);
 
-	cursor:pointer;
+	font-size:0.75rem; /* 12px */
+	font-weight:700;
+	line-height:1;
+	color:#ffffff;
 }
 
-/* het bolletje van het kaartje dat je nu ziet: een ring */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) > li::scroll-marker:target-current {
-	background-color:transparent;
-	border-color:var(--color-text); /* ring van 4px */
+/* de 4 groepen: ruimte tussen de groepen (niet boven de eerste) */
+main > section:nth-of-type(3) > section + section {
+	margin-top:var(--space-xl);
 }
 
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) > li::scroll-marker:focus-visible {
-	outline:0.1875rem solid var(--color-focus);
-	outline-offset:0.125rem;
+/* kaartjes hier smaller dan in de andere carrousels: 230px */
+main > section:nth-of-type(3) section > ul {
+	grid-auto-columns:73%;
 }
 
-/* de pijl-iconen van de echte site (SVG). Een SVG in de CSS kan geen variabele als kleur gebruiken,
-   daarom staat elk icoon er in een donkere en een witte versie, en een vage versie (20%) voor aan het begin of eind */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) {
-	--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-	--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-	--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme:dark) {
-	:is(
-		main > section:nth-of-type(2) > ul,
-		main > section:nth-of-type(3) section > ul,
-		main > section:nth-of-type(5) > ul:last-of-type,
-		main > section:nth-of-type(7) > ul
-	) {
-		--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-		--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-		--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-		--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	}
-}
-
-/* pijltjes (alleen Chrome en Edge): pillen links en rechts onder de carrousel, op één lijn met de bolletjes */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(*) {
-	position:fixed;
-	position-anchor:--carrousel;
-	position-visibility:always;
-	width:4rem; /* 64px */
-	height:2.5rem; /* 40px */
-	margin-top:3.125rem; /* 50px onder het kaartje */
-	margin-inline:1.875rem; /* 30px van de rand, gelijk met de kaartjes */
-
-	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
-	background-position:center;
-	background-size:1.5rem; /* icoon van 24px */
-	background-repeat:no-repeat;
-	border:0;
-	border-radius:var(--radius-round);
-
-	cursor:pointer;
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(left) {
-	position-area:bottom center;
-	justify-self:start; /* links onder de carrousel */
-
-	content:"" / "Vorige"; /* geen zichtbare tekst, wel voorgelezen als 'Vorige' */
-	background-image:var(--pijl-links);
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(right) {
-	position-area:bottom center;
-	justify-self:end; /* rechts onder de carrousel */
-
-	content:"" / "Volgende";
-	background-image:var(--pijl-rechts);
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(*):hover {
-	background-color:color-mix(in srgb, var(--color-text) 20%, transparent);
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(*):focus-visible {
-	outline:0.1875rem solid var(--color-focus);
-	outline-offset:0.1875rem;
-}
-
-/* aan het begin of eind: het pijltje wordt vaag, zoals de echte site */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(*):disabled {
-	cursor:default;
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(left):disabled {
-	background-image:var(--pijl-links-vaag);
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-)::scroll-button(right):disabled {
-	background-image:var(--pijl-rechts-vaag);
-}
-
-/* --- carrousel van interessegebieden: ziet er op de echte site anders uit --- */
-/* één kaartje over de hele breedte, zoals de echte site */
-main > section:nth-of-type(5) > ul:last-of-type {
-	grid-auto-columns:100%;
-
-	/* hier zijn de pijlen een punthaak (< en >) in plaats van een pijl */
-	--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-	--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-	--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme:dark) {
-	main > section:nth-of-type(5) > ul:last-of-type {
-		--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-		--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-		--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-		--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	}
-}
-
-/* de pijlen staan hier aan de zijkant van het scherm, halverwege het kaartje,
-   als halve pillen die alleen aan de binnenkant rond zijn */
-main > section:nth-of-type(5) > ul:last-of-type::scroll-button(*) {
-	position-area:center;
-	align-self:center; /* halverwege de hoogte van het kaartje */
-
-	width:2.25rem; /* 36px */
-	height:2.8125rem; /* 45px */
-	margin-top:0;
-
-	background-size:0.875rem; /* icoon van 14px */
-}
-
-main > section:nth-of-type(5) > ul:last-of-type::scroll-button(left) {
-	justify-self:start;
-
-	margin-left:-1.25rem; /* tegen de rand van het scherm, over de ruimte van de section heen */
-
-	border-radius:0 var(--radius-round) var(--radius-round) 0; /* alleen rechts rond */
-}
-
-main > section:nth-of-type(5) > ul:last-of-type::scroll-button(right) {
-	justify-self:end;
-
-	margin-right:-1.25rem;
-
-	border-radius:var(--radius-round) 0 0 var(--radius-round); /* alleen links rond */
-}
-
-/* bolletjes iets kleiner (14px) en dichter onder het kaartje */
-main > section:nth-of-type(5) > ul:last-of-type::scroll-marker-group {
-	gap:0.6875rem; /* 11px */
-
-	margin-top:2.6875rem; /* 43px */
-}
-
-main > section:nth-of-type(5) > ul:last-of-type > li::scroll-marker {
-	border-width:0.1875rem; /* 3px rand + 8px stip = 14px */
-}
-
-/* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(7) > ul
-) > li {
-	position:relative;
-	isolation:isolate; /* de foto en de donkere laag blijven achter de tekst */
-	display:flex;
-	flex-direction:column;
-	justify-content:flex-end; /* tekst onderaan */
-	align-items:flex-start;
-	overflow:hidden;
-
-	aspect-ratio:2 / 3;
-	padding:1.25rem; /* 20px, zoals de echte site */
-
-	border-radius:0.1875rem; /* 3px bijna rechte hoeken zoals op de echte site */
-
-	color:#ffffff; /* altijd wit, want de tekst staat op een foto */
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(7) > ul
-) > li > img {
-	position:absolute;
-	inset:0;
-	z-index:-2;
-
-	width:100%;
-	height:100%;
-
-	object-fit:cover;
-}
-
-/* donkere laag onderaan, zodat de witte tekst leesbaar is */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(7) > ul
-) > li::before {
-	content:"";
-
-	position:absolute;
-	inset:0;
-	z-index:-1;
-
-	background:linear-gradient(transparent, rgb(0 0 0 / 0.54) 50%, rgb(0 0 0 / 0.66)); /* zoals de echte site */
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(7) > ul
-) > li > :is(h3, h4) {
-	margin-bottom:var(--space-xs);
-
-	font-family:var(--font-body); /* de gewone letter, zoals de echte site */
-	font-size:1.375rem; /* 22px */
-	font-weight:600; /* zoals de echte site */
-	line-height:1.2;
-}
-
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(7) > ul
-) > li > p {
-	margin:0;
+/* deze kaartjes klikken links vast in plaats van in het midden */
+main > section:nth-of-type(3) section > ul > li {
+	scroll-snap-align:start;
 }
 
 /* gele knop onderaan een kaartje */
@@ -510,8 +715,8 @@ main > section:nth-of-type(3) section > ul > li > a {
 	display:flex;
 	align-items:center; /* tekst in het midden van de knop */
 
-	min-height:2.5rem; /* 40px, zoals de echte site */
-	margin-top:var(--space-m);
+	min-height:2.5rem; /* 40px */
+	margin-top:var(--space-m); /* 16px */
 	padding:0 var(--space-m); /* 16px opzij */
 
 	background-color:var(--color-accent);
@@ -526,266 +731,6 @@ main > section:nth-of-type(3) section > ul > li > a:hover {
 	text-decoration:underline;
 }
 
-/* --- verborgen tekst in de knoppen van de kaartjes --- */
-/* Je ziet alleen een korte tekst, zoals "Bekijk vacatures". De rest staat in een span
-   die alleen een screenreader voorleest, bijvoorbeeld "voor reservisten".
-   Zo weet iemand met een screenreader welke knop welke is.
-   Hier gebruik ik een span, omdat ik een stukje tekst binnen de link nodig heb. */
-:is(
-	main > section:nth-of-type(3) section > ul > li > a,
-	main > section:nth-of-type(5) > ul:last-of-type > li > a
-) {
-	position:relative; /* de verborgen span blijft binnen de knop, anders schuift hij buiten het scherm */
-}
-
-:is(
-	main > section:nth-of-type(3) section > ul > li > a,
-	main > section:nth-of-type(5) > ul:last-of-type > li > a
-) > span {
-	position:absolute;
-	overflow:hidden;
-	clip-path:inset(50%); /* onzichtbaar, maar een screenreader leest het wel */
-
-	width:1px;
-	height:1px;
-
-	white-space:nowrap;
-}
-
-/* --- algemene ruimte rond de sections (na de hero) --- */
-main > section:not(:first-child) {
-	padding:4.5rem 1.25rem;
-}
-
-/* --- trots --- */
-main > section:nth-of-type(2) {
-	background-color:var(--color-surface);
-}
-
-main > section:nth-of-type(2) h2 {
-	text-align:center;
-}
-
-/* eerste kaartje: ruimte links voor de play-knop */
-main > section:nth-of-type(2) > ul > li:first-child {
-	padding-left:calc(1.25rem + 3.5rem + 0.75rem); /* rand (20px) + knop (56px) + 12px ruimte = 88px */
-}
-
-/* gele ronde play-knop linksonder, zoals de echte site.
-   Het icoon is een achtergrondplaatje; de tekst in de span leest alleen een screenreader voor. */
-main > section:nth-of-type(2) > ul > li:first-child > a {
-	position:absolute;
-	bottom:1.25rem; /* 20px, zoals de echte site */
-	left:1.25rem;
-
-	width:3.5rem; /* 56px */
-	height:3.5rem;
-
-	background:var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E") center / 1.5rem no-repeat;
-	border-radius:var(--radius-round);
-}
-
-main > section:nth-of-type(2) > ul > li:first-child > a:hover {
-	background-color:#ffffff;
-}
-
-main > section:nth-of-type(2) > ul > li:first-child > a > span {
-	position:absolute;
-	overflow:hidden;
-	clip-path:inset(50%);
-
-	width:1px;
-	height:1px;
-
-	white-space:nowrap;
-}
-
-/* --- alle mogelijkheden --- */
-/* --- tabbalk (alle mogelijkheden en interessegebieden) --- */
-/* Op de echte site zijn dit tabbladen met JavaScript. Ik gebruik ankerlinks naar de groepen.
-   De rij ziet eruit als één grote pil; op een smal scherm kun je hem opzij schuiven. */
-main > section:nth-of-type(3) {
-	--balk-onder:var(--color-background); /* de kleur van de section, voor het vervagen rechts */
-}
-
-main > section:nth-of-type(5) {
-	--balk-onder:var(--color-section);
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
-	anchor-name:--tabbalk; /* de pijltjes worden hieraan vastgemaakt */
-	anchor-scope:--tabbalk;
-	display:flex;
-	gap:0.75rem; /* 12px tussen de knoppen */
-	overflow-x:auto;
-	scrollbar-width:none; /* geen schuifbalk, zoals de echte site */
-
-	margin:0 0 var(--space-l);
-	padding:0.625rem; /* 10px */
-
-	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
-	border-radius:var(--radius-round);
-
-	list-style:none;
-
-	/* punthaken voor de pijltjes (donker en wit, zie de carrousels) */
-	--punthaak-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-	--punthaak-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme:dark) {
-	:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
-		--punthaak-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
-		--punthaak-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	}
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a {
-	display:flex;
-	align-items:center;
-	gap:var(--space-s); /* 8px tussen bolletje, tekst en aantal */
-
-	min-height:2.5rem; /* 40px, zoals de echte site */
-	padding:0 var(--space-m);
-
-	border-radius:var(--radius-round);
-
-	font-weight:700;
-	white-space:nowrap; /* de tekst van een knop niet afbreken */
-	text-decoration:none;
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a:hover {
-	background-color:color-mix(in srgb, var(--color-text) 10%, transparent);
-}
-
-/* de actieve knop: geel met een bolletje ervoor.
-   Zonder JavaScript weet de browser welke groep je hebt gekozen via :target (het #-deel in de adresbalk).
-   Met :has() kijk ik welk element het doel is, en maak ik de link ernaartoe geel.
-   Heb je nog niets gekozen, dan is de eerste knop geel, net als op de echte site. */
-main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a,
-main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"],
-main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"],
-main > section:nth-of-type(3):has(#opleidingen:target) a[href="#opleidingen"],
-main > section:nth-of-type(3):has(#ontdekken:target) a[href="#ontdekken"],
-main > section:nth-of-type(5):not(:has(:target)) > ul:first-of-type > li:first-child a,
-main > section:nth-of-type(5):has(#techniek:target) a[href="#techniek"],
-main > section:nth-of-type(5):has(#digitaal:target) a[href="#digitaal"],
-main > section:nth-of-type(5):has(#ondersteuning:target) a[href="#ondersteuning"],
-main > section:nth-of-type(5):has(#zorg:target) a[href="#zorg"],
-main > section:nth-of-type(5):has(#gevechtseenheden:target) a[href="#gevechtseenheden"],
-main > section:nth-of-type(5):has(#in-de-lucht:target) a[href="#in-de-lucht"],
-main > section:nth-of-type(5):has(#op-het-water:target) a[href="#op-het-water"],
-main > section:nth-of-type(5):has(#beveiliging:target) a[href="#beveiliging"] {
-	background-color:var(--color-accent);
-
-	color:var(--color-on-accent);
-}
-
-/* het bolletje: alleen bij de actieve knop zichtbaar */
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a::before {
-	content:"";
-
-	display:none;
-	width:0.375rem; /* 6px */
-	height:0.375rem;
-
-	background-color:currentColor;
-	border-radius:var(--radius-round);
-}
-
-main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a::before,
-main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"]::before,
-main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"]::before,
-main > section:nth-of-type(3):has(#opleidingen:target) a[href="#opleidingen"]::before,
-main > section:nth-of-type(3):has(#ontdekken:target) a[href="#ontdekken"]::before,
-main > section:nth-of-type(5):not(:has(:target)) > ul:first-of-type > li:first-child a::before,
-main > section:nth-of-type(5):has(#techniek:target) a[href="#techniek"]::before,
-main > section:nth-of-type(5):has(#digitaal:target) a[href="#digitaal"]::before,
-main > section:nth-of-type(5):has(#ondersteuning:target) a[href="#ondersteuning"]::before,
-main > section:nth-of-type(5):has(#zorg:target) a[href="#zorg"]::before,
-main > section:nth-of-type(5):has(#gevechtseenheden:target) a[href="#gevechtseenheden"]::before,
-main > section:nth-of-type(5):has(#in-de-lucht:target) a[href="#in-de-lucht"]::before,
-main > section:nth-of-type(5):has(#op-het-water:target) a[href="#op-het-water"]::before,
-main > section:nth-of-type(5):has(#beveiliging:target) a[href="#beveiliging"]::before {
-	display:block;
-}
-
-/* het aantal, bijvoorbeeld 5: wit in een donker rondje */
-main > section:nth-of-type(3) > ul:first-of-type span {
-	display:grid;
-	place-items:center; /* het cijfer precies in het midden */
-
-	min-width:1.1875rem; /* 19px, zoals de echte site */
-	height:1rem; /* 16px */
-	padding:0 0.375rem; /* 6px opzij */
-	box-sizing:border-box;
-
-	background-color:#191d1f;
-	border-radius:var(--radius-round);
-
-	font-size:0.75rem; /* 12px */
-	font-weight:700;
-	line-height:1;
-	color:#ffffff;
-}
-
-/* pijltjes in de tabbalk (alleen Chrome en Edge): een punthaak met een vervaging ervoor.
-   Aan het begin of eind van de rij verdwijnt het pijltje. */
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*) {
-	position:fixed;
-	position-anchor:--tabbalk;
-	position-area:center;
-	position-visibility:always;
-	align-self:center;
-
-	width:4.625rem; /* 32px vervaging + 32px knop + 10px rand */
-	height:100%; /* even hoog als de balk, zodat er niets langs het pijltje piept */
-
-	border:0;
-
-	cursor:pointer;
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(left) {
-	justify-self:start;
-
-	content:"" / "Naar links";
-	background:var(--punthaak-links) 1.125rem center / 1rem no-repeat, linear-gradient(to left, transparent, color-mix(in srgb, var(--color-text) 10%, var(--balk-onder)) 55%);
-	border-radius:var(--radius-round) 0 0 var(--radius-round);
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(right) {
-	justify-self:end;
-
-	content:"" / "Naar rechts";
-	background:var(--punthaak-rechts) right 1.125rem center / 1rem no-repeat, linear-gradient(to right, transparent, color-mix(in srgb, var(--color-text) 10%, var(--balk-onder)) 55%);
-	border-radius:0 var(--radius-round) var(--radius-round) 0;
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*):disabled {
-	visibility:hidden;
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type::scroll-button(*):focus-visible {
-	outline:0.1875rem solid var(--color-focus);
-}
-
-/* de 4 groepen */
-main > section:nth-of-type(3) section {
-	margin-top:var(--space-xl);
-}
-
-/* kaartjes hier smaller dan in de andere carrousels, zoals op de echte site */
-main > section:nth-of-type(3) section > ul:only-of-type {
-	grid-auto-columns:73%; /* 230px, zoals de echte site */
-}
-
-/* deze kaartjes klikken links vast in plaats van in het midden, zoals de echte site */
-main > section:nth-of-type(3) section > ul:only-of-type > li {
-	scroll-snap-align:start;
-}
-
 /* --- vrouwen bij defensie en keuzekompas --- */
 /* Op de echte site een video als achtergrond. Ik gebruik de foto als placeholder,
    met de tekst eroverheen, net als in de hero. */
@@ -798,7 +743,7 @@ main > section:nth-of-type(3) section > ul:only-of-type > li {
 	align-items:flex-start;
 
 	min-height:85svh;
-	padding:var(--space-xl) 1.25rem;
+	padding:var(--space-xl) var(--space-gutter); /* 40px boven en onder, 20px opzij */
 
 	color:#ffffff;
 }
@@ -824,10 +769,15 @@ main > section:nth-of-type(3) section > ul:only-of-type > li {
 	background:linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.75));
 }
 
+/* 24px tussen kop, tekst en knop */
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) :is(h2, p) {
+	margin-bottom:var(--space-l);
+}
+
 :is(main > section:nth-of-type(4), main > section:nth-of-type(6)) h2 {
-	font-family:var(--font-body); /* de gewone letter, zoals de echte site */
+	font-family:var(--font-body); /* de gewone letter */
 	font-size:2.5rem; /* 40px */
-	font-weight:600; /* zoals de echte site */
+	font-weight:600;
 	line-height:1.2;
 	text-transform:none;
 }
@@ -836,13 +786,13 @@ main > section:nth-of-type(3) section > ul:only-of-type > li {
 	display:flex;
 	align-items:center; /* tekst in het midden van de knop */
 
-	min-height:3.5rem; /* 56px, zoals de echte site */
-	padding:0 var(--space-l);
+	min-height:3.5rem; /* 56px */
+	padding:0 var(--space-l); /* 24px opzij */
 
 	background-color:var(--color-accent);
 	border-radius:var(--radius-round);
 
-	font-size:1.25rem; /* 20px, zoals de echte site */
+	font-size:1.25rem; /* 20px */
 	font-weight:700;
 	color:var(--color-on-accent);
 	text-decoration:none;
@@ -858,65 +808,120 @@ main > section:nth-of-type(3) section > ul:only-of-type > li {
 
 /* --- interessegebieden --- */
 main > section:nth-of-type(5) {
+	--balk-onder:var(--color-section); /* de kleur van de section, voor het vervagen in de tabbalk */
+
 	background-color:var(--color-section);
 }
 
-/* kaartje: foto boven, tekst eronder, knoppen naast elkaar als er plek is */
-main > section:nth-of-type(5) > ul:last-of-type > li {
+main > section:nth-of-type(5) > p {
+	margin-bottom:3rem; /* 48px tussen de tekst en de tabbalk */
+}
+
+/* de carrousel ziet er hier anders uit: één kaartje over de hele breedte,
+   en de pijlen zijn een punthaak (< en >) in plaats van een pijl */
+main > section:nth-of-type(5) > ul + ul {
+	--pijl-links:var(--icoon-punthaak-links);
+	--pijl-rechts:var(--icoon-punthaak-rechts);
+	--pijl-links-vaag:var(--icoon-punthaak-links-vaag);
+	--pijl-rechts-vaag:var(--icoon-punthaak-rechts-vaag);
+}
+
+/* de pijlen staan aan de zijkant van het scherm, halverwege het kaartje,
+   als halve pillen die alleen aan de binnenkant rond zijn */
+main > section:nth-of-type(5) > ul + ul::scroll-button(*) {
+	position-area:center;
+	align-self:center; /* halverwege de hoogte van het kaartje */
+
+	width:2.25rem; /* 36px */
+	height:2.8125rem; /* 45px */
+	margin-top:0;
+
+	background-size:0.875rem; /* icoon van 14px */
+}
+
+main > section:nth-of-type(5) > ul + ul::scroll-button(left) {
+	margin-left:calc(-1 * var(--space-gutter)); /* tegen de rand van het scherm, over de ruimte van de section heen */
+
+	border-radius:0 var(--radius-round) var(--radius-round) 0; /* alleen rechts rond */
+}
+
+main > section:nth-of-type(5) > ul + ul::scroll-button(right) {
+	margin-right:calc(-1 * var(--space-gutter));
+
+	border-radius:var(--radius-round) 0 0 var(--radius-round); /* alleen links rond */
+}
+
+/* bolletjes iets kleiner (14px) en dichter onder het kaartje */
+main > section:nth-of-type(5) > ul + ul::scroll-marker-group {
+	gap:0.6875rem; /* 11px */
+
+	margin-top:2.6875rem; /* 43px */
+}
+
+main > section:nth-of-type(5) > ul + ul > li::scroll-marker {
+	border-width:0.1875rem; /* 3px rand + 8px stip = 14px */
+}
+
+/* kaartje: foto boven, tekst eronder, knoppen naast elkaar */
+main > section:nth-of-type(5) > ul + ul > li {
 	display:flex;
-	flex-wrap:wrap; /* past de tweede knop niet meer, dan gaat hij naar de volgende regel */
+	flex-wrap:wrap; /* zo kunnen de twee knoppen naast elkaar op één regel */
+	align-content:flex-start; /* extra ruimte (als een kaartje hoger is dan zijn inhoud) komt onderaan, niet tussen de regels */
 	align-items:flex-start;
-	column-gap:0.375rem; /* 6px tussen de twee knoppen, zo passen ze naast elkaar */
+	column-gap:0.375rem; /* 6px tussen de twee knoppen */
 	overflow:hidden;
 
-	padding:0 2rem 2rem; /* 32px, zoals de echte site */
+	padding:0 2rem 2rem; /* 32px */
 
 	background-color:var(--color-surface);
-	border-radius:0.1875rem; /* 3px, bijna rechte hoeken zoals op de echte site */
+	border-radius:0.1875rem; /* 3px */
 }
 
 /* in het donkere thema bijna zwart, zoals de echte site */
 @media (prefers-color-scheme:dark) {
-	main > section:nth-of-type(5) > ul:last-of-type > li {
+	main > section:nth-of-type(5) > ul + ul > li {
 		background-color:#0d1114;
 	}
 }
 
-main > section:nth-of-type(5) > ul:last-of-type > li > img {
+main > section:nth-of-type(5) > ul + ul > li > img {
 	flex-shrink:0; /* de foto niet kleiner laten maken door flexbox */
 	order:-1; /* de foto bovenaan, ook al staat de h3 eerst in de HTML */
 
 	width:calc(100% + 4rem); /* de foto loopt door tot de rand van het kaartje (2 x 32px) */
 	max-width:none; /* in style.css staat max-width:100%, die zou de foto weer smaller maken */
-	aspect-ratio:1 / 1; /* vierkant, zoals de echte site */
+	aspect-ratio:1 / 1; /* vierkant */
 	margin:0 -2rem 2rem;
 
 	object-fit:cover;
 }
 
 /* de titel en de tekst nemen de hele breedte, zodat ze elk op een eigen regel staan */
-main > section:nth-of-type(5) > ul:last-of-type > li > :is(h3, p) {
+main > section:nth-of-type(5) > ul + ul > li > :is(h3, p) {
 	width:100%;
 }
 
-main > section:nth-of-type(5) > ul:last-of-type > li > p {
-	font-size:1.125rem; /* 18px, zoals de echte site */
-}
+main > section:nth-of-type(5) > ul + ul > li > h3 {
+	margin-bottom:2rem; /* 32px */
 
-/* titel van een interessekaartje: groot, in de gewone letter */
-main > section:nth-of-type(5) > ul:last-of-type > li > h3 {
-	font-family:var(--font-body);
-	font-size:2rem; /* 32px, zoals de echte site */
+	font-family:var(--font-body); /* de gewone letter */
+	font-size:2rem; /* 32px */
 	font-weight:600;
 	line-height:1.2;
 }
 
-main > section:nth-of-type(5) > ul:last-of-type > li > a {
+main > section:nth-of-type(5) > ul + ul > li > p {
+	margin-bottom:0.75rem; /* samen met de 8px boven de knoppen is dat 20px */
+
+	font-size:1.125rem; /* 18px */
+}
+
+main > section:nth-of-type(5) > ul + ul > li > a {
 	display:flex;
 	align-items:center; /* tekst in het midden van de knop */
 
-	min-height:2.25rem; /* 36px, zoals de echte site */
-	margin-top:var(--space-s);
+	min-height:2.25rem; /* 36px */
+	margin-top:var(--space-s); /* 8px */
 	padding:0 0.75rem; /* 12px opzij: ons lettertype is breder, zo passen de twee knoppen naast elkaar */
 
 	background-color:var(--color-button-secondary);
@@ -927,13 +932,13 @@ main > section:nth-of-type(5) > ul:last-of-type > li > a {
 }
 
 /* de eerste knop is geel */
-main > section:nth-of-type(5) > ul:last-of-type > li > a:first-of-type {
+main > section:nth-of-type(5) > ul + ul > li > a:first-of-type {
 	background-color:var(--color-accent);
 
 	color:var(--color-on-accent);
 }
 
-main > section:nth-of-type(5) > ul:last-of-type > li > a:hover {
+main > section:nth-of-type(5) > ul + ul > li > a:hover {
 	text-decoration:underline;
 }
 
@@ -950,6 +955,8 @@ main > section:nth-of-type(7) h2 {
 }
 
 main > section:nth-of-type(7) > p {
+	margin-bottom:var(--space-xl); /* 40px tussen de tekst en de kaartjes */
+
 	text-align:center;
 }
 
@@ -958,17 +965,17 @@ main > section:nth-of-type(7) > a {
 	display:flex;
 	justify-content:center;
 	align-items:center;
-	gap:var(--space-s);
+	gap:var(--space-s); /* 8px */
 
 	width:fit-content;
-	min-height:3.5rem; /* 56px, zoals de echte site */
-	margin:var(--space-xl) auto 0;
-	padding:0 var(--space-l);
+	min-height:3.5rem; /* 56px */
+	margin:4.8125rem auto 0; /* 77px onder de bolletjes; zo staat de knop 147px onder het kaartje, net als op de echte site */
+	padding:0 var(--space-l); /* 24px opzij */
 
 	background-color:var(--color-accent);
 	border-radius:var(--radius-round);
 
-	font-size:1.25rem; /* 20px, zoals de echte site */
+	font-size:1.25rem; /* 20px */
 	font-weight:700;
 	color:var(--color-on-accent);
 	text-decoration:none;
@@ -985,72 +992,8 @@ main > section:nth-of-type(7) > a span {
 	background-color:var(--color-on-accent);
 	border-radius:var(--radius-round);
 
-	font-size:0.875rem;
+	font-size:0.875rem; /* 14px */
 	color:#ffffff;
-}
-
-
-
-
-
-/* --- afstanden tussen koppen, tekst, knoppen en kaartjes --- */
-/* Gemeten op de echte site (375px breed). Ik zet ze hier bij elkaar, zodat je ze makkelijk kunt vergelijken. */
-
-/* onder een kop: 32px */
-main > section:not(:first-child) h2 {
-	margin-bottom:2rem;
-}
-
-/* trots: 56px tussen de kop en de kaartjes */
-main > section:nth-of-type(2) h2 {
-	margin-bottom:3.5rem;
-}
-
-/* vrouwen en keuzekompas: 24px tussen kop, tekst en knop */
-:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) :is(h2, p) {
-	margin-bottom:1.5rem;
-}
-
-/* alle mogelijkheden: 56px tussen de tekst en de tabbalk */
-main > section:nth-of-type(3) > p {
-	margin-bottom:3.5rem;
-}
-
-/* interessegebieden: 48px tussen de tekst en de tabbalk, 20px tussen de tabbalk en het kaartje */
-main > section:nth-of-type(5) > p {
-	margin-bottom:3rem;
-}
-
-:is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
-	margin-bottom:1.25rem;
-}
-
-/* alle mogelijkheden: de eerste groep direct onder de tabbalk */
-main > section:nth-of-type(3) > section:first-of-type {
-	margin-top:0;
-}
-
-/* in een interessekaartje: 32px onder de titel, 20px tussen de tekst en de knoppen.
-   align-content zorgt dat extra ruimte (als een kaartje hoger is dan zijn inhoud) onderaan komt, niet tussen de regels */
-main > section:nth-of-type(5) > ul:last-of-type > li {
-	align-content:flex-start;
-}
-
-main > section:nth-of-type(5) > ul:last-of-type > li > h3 {
-	margin-bottom:2rem;
-}
-
-main > section:nth-of-type(5) > ul:last-of-type > li > p {
-	margin-bottom:0.75rem;
-}
-
-/* ontmoet defensie: 40px tussen de tekst en de kaartjes, 48px boven 'Alle evenementen' */
-main > section:nth-of-type(7) > p {
-	margin-bottom:2.5rem;
-}
-
-main > section:nth-of-type(7) > a {
-	margin-top:4.8125rem; /* gemeten: zo staat de knop 147px onder het kaartje, net als op de echte site */
 }
 
 
