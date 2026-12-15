@@ -92,7 +92,7 @@ main > section:first-child a {
 
 	border-radius:var(--radius-round);
 
-	font-size:1rem;
+	font-size:1.25rem; /* 20px, zoals de echte site */
 	font-weight:700;
 	text-decoration:none;
 }
@@ -812,11 +812,16 @@ main > section:nth-of-type(3) section > ul:only-of-type {
 }
 
 :is(main > section:nth-of-type(4), main > section:nth-of-type(6)) > a {
-	padding:var(--space-m) var(--space-l);
+	display:flex;
+	align-items:center; /* tekst in het midden van de knop */
+
+	min-height:3.5rem; /* 56px, zoals de echte site */
+	padding:0 var(--space-l);
 
 	background-color:var(--color-accent);
 	border-radius:var(--radius-round);
 
+	font-size:1.25rem; /* 20px, zoals de echte site */
 	font-weight:700;
 	color:var(--color-on-accent);
 	text-decoration:none;
@@ -935,12 +940,14 @@ main > section:nth-of-type(7) > a {
 	gap:var(--space-s);
 
 	width:fit-content;
+	min-height:3.5rem; /* 56px, zoals de echte site */
 	margin:var(--space-xl) auto 0;
-	padding:var(--space-m) var(--space-l);
+	padding:0 var(--space-l);
 
 	background-color:var(--color-accent);
 	border-radius:var(--radius-round);
 
+	font-size:1.25rem; /* 20px, zoals de echte site */
 	font-weight:700;
 	color:var(--color-on-accent);
 	text-decoration:none;
@@ -950,7 +957,7 @@ main > section:nth-of-type(7) > a:hover {
 	text-decoration:underline;
 }
 
-/* het aantal (180) in een rond labeltje */
+/* het aantal, bijvoorbeeld 180, wit in een donker rond labeltje */
 main > section:nth-of-type(7) > a span {
 	padding:0 var(--space-s);
 
@@ -958,7 +965,7 @@ main > section:nth-of-type(7) > a span {
 	border-radius:var(--radius-round);
 
 	font-size:0.875rem;
-	color:var(--color-accent);
+	color:#ffffff;
 }
 
 
