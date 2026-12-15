@@ -987,12 +987,18 @@ main > section:nth-of-type(7) > a:hover {
 
 /* het aantal, bijvoorbeeld 180, wit in een donker rond labeltje */
 main > section:nth-of-type(7) > a span {
-	padding:0 var(--space-s);
+	display:grid;
+	place-items:center; /* het cijfer precies in het midden */
+
+	height:1.25rem; /* 20px */
+	padding:0 0.375rem; /* 6px opzij */
 
 	background-color:var(--color-on-accent);
 	border-radius:var(--radius-round);
 
-	font-size:0.875rem; /* 14px */
+	font-size:0.75rem; /* 12px, zoals de echte site */
+	font-weight:700;
+	line-height:1;
 	color:#ffffff;
 }
 
