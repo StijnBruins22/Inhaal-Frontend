@@ -568,6 +568,8 @@ footer > a:first-child {
 	display:inline-flex;
 	align-items:center;
 
+	gap:var(--space-s); /* ruimte tussen de tekst en het icoon */
+
 	min-height:3.5rem; /* 56px, zoals de echte site */
 	padding:0 var(--space-l);
 
@@ -577,6 +579,17 @@ footer > a:first-child {
 	font-size:1.25rem; /* 20px */
 	font-weight:600;
 	text-decoration:none;
+}
+
+/* wit zoek-icoontje achter de tekst, zoals de echte site.
+   Het icoon is een achtergrondplaatje (SVG), zo leest een screenreader het niet voor. */
+footer > a:first-child::after {
+	content:"";
+
+	width:1.25rem; /* 20px */
+	height:1.25rem;
+
+	background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11 2a9 9 0 0 1 7.03 14.616l3.677 3.676a1 1 0 0 1-1.414 1.414l-3.677-3.677A8.96 8.96 0 0 1 11 20a9 9 0 0 1 0-18m0 2a7 7 0 1 0 0 14 6.97 6.97 0 0 0 4.868-1.973 1 1 0 0 1 .158-.159A6.98 6.98 0 0 0 18 11a7 7 0 0 0-7-7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 footer > a:first-child:hover {
