@@ -173,7 +173,97 @@ main > section:first-child a:hover {
 	scroll-snap-align:center;
 }
 
-/* pijltjes (alleen Chrome en Edge) */
+/* bolletjes (alleen Chrome en Edge): een rij in het midden onder de carrousel */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+)::scroll-marker-group {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:0.75rem; /* 12px tussen de bolletjes */
+
+	margin-top:4.375rem; /* zo staan de bolletjes op één lijn met de pijlen, die 50px onder het kaartje staan */
+	margin-bottom:0.75rem;
+}
+
+/* elk bolletje: een vak van 16px met een stip van 8px in het midden */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker {
+	content:"";
+
+	width:0.5rem; /* 8px + 2 x 4px rand = 16px */
+	height:0.5rem;
+
+	background-color:var(--color-text-muted); /* grijze stip van 8px */
+	background-clip:padding-box; /* de kleur komt niet onder de rand */
+	border:0.25rem solid transparent; /* onzichtbare rand van 4px, samen 16px */
+	border-radius:var(--radius-round);
+
+	cursor:pointer;
+}
+
+/* het bolletje van het kaartje dat je nu ziet: een ring */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker:target-current {
+	background-color:transparent;
+	border-color:var(--color-text); /* ring van 4px */
+}
+
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) > li::scroll-marker:focus-visible {
+	outline:0.1875rem solid var(--color-focus);
+	outline-offset:0.125rem;
+}
+
+/* de pijl-iconen van de echte site (SVG). Een SVG in de CSS kan geen variabele als kleur gebruiken,
+   daarom staat elk icoon er in een donkere en een witte versie, en een vage versie (20%) voor aan het begin of eind */
+:is(
+	main > section:nth-of-type(2) > ul,
+	main > section:nth-of-type(3) section > ul,
+	main > section:nth-of-type(5) > ul:last-of-type,
+	main > section:nth-of-type(7) > ul
+) {
+	--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme:dark) {
+	:is(
+		main > section:nth-of-type(2) > ul,
+		main > section:nth-of-type(3) section > ul,
+		main > section:nth-of-type(5) > ul:last-of-type,
+		main > section:nth-of-type(7) > ul
+	) {
+		--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	}
+}
+
+/* interessegebieden heeft 8 bolletjes: iets dichter op elkaar, zodat ze niet tegen de pijlen aan komen */
+main > section:nth-of-type(5) > ul:last-of-type::scroll-marker-group {
+	gap:0.5rem;
+}
+
+/* pijltjes (alleen Chrome en Edge): pillen links en rechts onder de carrousel, op één lijn met de bolletjes */
 :is(
 	main > section:nth-of-type(2) > ul,
 	main > section:nth-of-type(3) section > ul,
@@ -182,19 +272,17 @@ main > section:first-child a:hover {
 )::scroll-button(*) {
 	position:fixed;
 	position-anchor:--carrousel;
-	position-area:center;
 	position-visibility:always;
+	width:4rem; /* 64px */
+	height:2.5rem; /* 40px */
+	margin-top:3.125rem; /* 50px onder het kaartje */
 
-	width:2.75rem;
-	height:2.75rem;
-	margin-inline:var(--space-s);
-
-	background-color:#43474a;
+	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
+	background-position:center;
+	background-size:1.5rem; /* icoon van 24px */
+	background-repeat:no-repeat;
 	border:0;
 	border-radius:var(--radius-round);
-
-	font-size:1.25rem;
-	color:#ffffff;
 
 	cursor:pointer;
 }
@@ -205,9 +293,11 @@ main > section:first-child a:hover {
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(left) {
-	justify-self:start;
+	position-area:bottom center;
+	justify-self:start; /* links onder de carrousel */
 
-	content:"\2190" / "Vorige"; /* pijl naar links, voorgelezen als 'Vorige' */
+	content:"" / "Vorige"; /* geen zichtbare tekst, wel voorgelezen als 'Vorige' */
+	background-image:var(--pijl-links);
 }
 
 :is(
@@ -216,9 +306,11 @@ main > section:first-child a:hover {
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(right) {
-	justify-self:end;
+	position-area:bottom center;
+	justify-self:end; /* rechts onder de carrousel */
 
-	content:"\2192" / "Volgende";
+	content:"" / "Volgende";
+	background-image:var(--pijl-rechts);
 }
 
 :is(
@@ -227,7 +319,7 @@ main > section:first-child a:hover {
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(*):hover {
-	background-color:#5b5f62;
+	background-color:color-mix(in srgb, var(--color-text) 20%, transparent);
 }
 
 :is(
@@ -240,30 +332,23 @@ main > section:first-child a:hover {
 	outline-offset:0.1875rem;
 }
 
-/* grijs als je aan het begin of eind bent */
+/* aan het begin of eind: het pijltje wordt vaag, zoals de echte site */
 :is(
 	main > section:nth-of-type(2) > ul,
 	main > section:nth-of-type(3) section > ul,
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(*):disabled {
-	opacity:0.4;
-
 	cursor:default;
 }
 
-/* bolletjes (alleen Chrome en Edge) */
 :is(
 	main > section:nth-of-type(2) > ul,
 	main > section:nth-of-type(3) section > ul,
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
-)::scroll-marker-group {
-	display:flex;
-	justify-content:center;
-	gap:var(--space-m);
-
-	margin-top:var(--space-l);
+)::scroll-button(left):disabled {
+	background-image:var(--pijl-links-vaag);
 }
 
 :is(
@@ -271,24 +356,8 @@ main > section:first-child a:hover {
 	main > section:nth-of-type(3) section > ul,
 	main > section:nth-of-type(5) > ul:last-of-type,
 	main > section:nth-of-type(7) > ul
-) > li::scroll-marker {
-	content:"";
-
-	width:0.625rem;
-	height:0.625rem;
-
-	background-color:var(--color-border);
-	border-radius:var(--radius-round);
-}
-
-/* het bolletje van het kaartje dat je nu ziet */
-:is(
-	main > section:nth-of-type(2) > ul,
-	main > section:nth-of-type(3) section > ul,
-	main > section:nth-of-type(5) > ul:last-of-type,
-	main > section:nth-of-type(7) > ul
-) > li::scroll-marker:target-current {
-	background-color:var(--color-text);
+)::scroll-button(right):disabled {
+	background-image:var(--pijl-rechts-vaag);
 }
 
 /* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
