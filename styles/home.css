@@ -258,11 +258,6 @@ main > section:first-child a:hover {
 	}
 }
 
-/* interessegebieden heeft 8 bolletjes: iets dichter op elkaar, zodat ze niet tegen de pijlen aan komen */
-main > section:nth-of-type(5) > ul:last-of-type::scroll-marker-group {
-	gap:0.5rem;
-}
-
 /* pijltjes (alleen Chrome en Edge): pillen links en rechts onder de carrousel, op één lijn met de bolletjes */
 :is(
 	main > section:nth-of-type(2) > ul,
@@ -358,6 +353,67 @@ main > section:nth-of-type(5) > ul:last-of-type::scroll-marker-group {
 	main > section:nth-of-type(7) > ul
 )::scroll-button(right):disabled {
 	background-image:var(--pijl-rechts-vaag);
+}
+
+/* --- carrousel van interessegebieden: ziet er op de echte site anders uit --- */
+/* één kaartje over de hele breedte, zoals de echte site */
+main > section:nth-of-type(5) > ul:last-of-type {
+	grid-auto-columns:100%;
+
+	/* hier zijn de pijlen een punthaak (< en >) in plaats van een pijl */
+	--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+	--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+	--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191d1f33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme:dark) {
+	main > section:nth-of-type(5) > ul:last-of-type {
+		--pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+		--pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M8.293 2.293a1 1 0 1 1 1.414 1.414L5.414 8l4.293 4.293a1 1 0 1 1-1.414 1.414L2.586 8z'/%3E%3C/svg%3E");
+		--pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff33' d='M6.293 2.293a1 1 0 0 1 1.414 0L13.414 8l-5.707 5.707a1 1 0 1 1-1.414-1.414L10.586 8 6.293 3.707a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	}
+}
+
+/* de pijlen staan hier aan de zijkant van het scherm, halverwege het kaartje,
+   als halve pillen die alleen aan de binnenkant rond zijn */
+main > section:nth-of-type(5) > ul:last-of-type::scroll-button(*) {
+	position-area:center;
+	align-self:center; /* halverwege de hoogte van het kaartje */
+
+	width:2.25rem; /* 36px */
+	height:2.8125rem; /* 45px */
+	margin-top:0;
+
+	background-size:0.875rem; /* icoon van 14px */
+}
+
+main > section:nth-of-type(5) > ul:last-of-type::scroll-button(left) {
+	justify-self:start;
+
+	margin-left:-1.25rem; /* tegen de rand van het scherm, over de ruimte van de section heen */
+
+	border-radius:0 var(--radius-round) var(--radius-round) 0; /* alleen rechts rond */
+}
+
+main > section:nth-of-type(5) > ul:last-of-type::scroll-button(right) {
+	justify-self:end;
+
+	margin-right:-1.25rem;
+
+	border-radius:var(--radius-round) 0 0 var(--radius-round); /* alleen links rond */
+}
+
+/* bolletjes iets kleiner (14px) en dichter onder het kaartje */
+main > section:nth-of-type(5) > ul:last-of-type::scroll-marker-group {
+	gap:0.6875rem; /* 11px */
+
+	margin-top:2.6875rem; /* 43px */
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li::scroll-marker {
+	border-width:0.1875rem; /* 3px rand + 8px stip = 14px */
 }
 
 /* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
@@ -663,23 +719,30 @@ main > section:nth-of-type(5) > ul:last-of-type > li {
 	display:flex;
 	flex-wrap:wrap; /* past de tweede knop niet meer, dan gaat hij naar de volgende regel */
 	align-items:flex-start;
-	column-gap:var(--space-s); /* ruimte tussen de twee knoppen */
+	column-gap:0.375rem; /* 6px tussen de twee knoppen, zo passen ze naast elkaar */
 	overflow:hidden;
 
-	padding:0 var(--space-l) var(--space-l);
+	padding:0 2rem 2rem; /* 32px, zoals de echte site */
 
 	background-color:var(--color-surface);
 	border-radius:0.1875rem; /* 3px, bijna rechte hoeken zoals op de echte site */
+}
+
+/* in het donkere thema bijna zwart, zoals de echte site */
+@media (prefers-color-scheme:dark) {
+	main > section:nth-of-type(5) > ul:last-of-type > li {
+		background-color:#0d1114;
+	}
 }
 
 main > section:nth-of-type(5) > ul:last-of-type > li > img {
 	flex-shrink:0; /* de foto niet kleiner laten maken door flexbox */
 	order:-1; /* de foto bovenaan, ook al staat de h3 eerst in de HTML */
 
-	width:calc(100% + 2 * var(--space-l)); /* de foto loopt door tot de rand van het kaartje */
+	width:calc(100% + 4rem); /* de foto loopt door tot de rand van het kaartje (2 x 32px) */
 	max-width:none; /* in style.css staat max-width:100%, die zou de foto weer smaller maken */
-	aspect-ratio:16 / 9;
-	margin:0 calc(-1 * var(--space-l)) var(--space-m);
+	aspect-ratio:1 / 1; /* vierkant, zoals de echte site */
+	margin:0 -2rem 2rem;
 
 	object-fit:cover;
 }
@@ -707,12 +770,12 @@ main > section:nth-of-type(5) > ul:last-of-type > li > a {
 
 	min-height:2.25rem; /* 36px, zoals de echte site */
 	margin-top:var(--space-s);
-	padding:0 var(--space-m); /* 16px opzij */
+	padding:0 0.75rem; /* 12px opzij: ons lettertype is breder, zo passen de twee knoppen naast elkaar */
 
 	background-color:var(--color-button-secondary);
 	border-radius:var(--radius-round);
 
-	font-weight:700;
+	font-weight:600;
 	text-decoration:none;
 }
 
