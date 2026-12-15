@@ -113,7 +113,7 @@ main > section:first-child li:last-child a {
 main > section:first-child > a {
 	gap:var(--space-s); /* ruimte tussen het icoon en de tekst */
 
-	border:0.125rem solid rgb(255 255 255 / 0.5);
+	border:0.1875rem solid rgb(79 83 87 / 0.79); /* 3px grijs, zoals de echte site */
 }
 
 /* wit play-icoontje voor de tekst, zoals de echte site.
