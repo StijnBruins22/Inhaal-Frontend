@@ -742,7 +742,7 @@ main > section:nth-of-type(3) section > ul > li > a:hover {
 	justify-content:flex-end;
 	align-items:flex-start;
 
-	min-height:85svh;
+	aspect-ratio:1 / 2; /* twee keer zo hoog als breed, zoals de echte site (375px breed = 750px hoog) */
 	padding:var(--space-xl) var(--space-gutter); /* 40px boven en onder, 20px opzij */
 
 	color:#ffffff;
