@@ -511,6 +511,10 @@ main > section:nth-of-type(3) section > ul:only-of-type {
 }
 
 :is(main > section:nth-of-type(4), main > section:nth-of-type(6)) h2 {
+	font-family:var(--font-body); /* de gewone letter, zoals de echte site */
+	font-size:2.5rem; /* 40px */
+	font-weight:700;
+	line-height:1.2;
 	text-transform:none;
 }
 
@@ -538,31 +542,39 @@ main > section:nth-of-type(5) {
 	background-color:var(--color-section);
 }
 
-/* kaartje: foto boven, tekst eronder */
+/* kaartje: foto boven, tekst eronder, knoppen naast elkaar als er plek is */
 main > section:nth-of-type(5) > ul:last-of-type > li {
 	display:flex;
-	flex-direction:column;
+	flex-wrap:wrap; /* past de tweede knop niet meer, dan gaat hij naar de volgende regel */
 	align-items:flex-start;
+	column-gap:var(--space-s); /* ruimte tussen de twee knoppen */
 	overflow:hidden;
 
-	padding-bottom:var(--space-l);
+	padding:0 var(--space-l) var(--space-l);
 
 	background-color:var(--color-surface);
 	border-radius:0.1875rem; /* 3px, bijna rechte hoeken zoals op de echte site */
 }
 
 main > section:nth-of-type(5) > ul:last-of-type > li > img {
+	flex-shrink:0; /* de foto niet kleiner laten maken door flexbox */
 	order:-1; /* de foto bovenaan, ook al staat de h3 eerst in de HTML */
 
-	width:100%;
+	width:calc(100% + 2 * var(--space-l)); /* de foto loopt door tot de rand van het kaartje */
+	max-width:none; /* in style.css staat max-width:100%, die zou de foto weer smaller maken */
 	aspect-ratio:16 / 9;
-	margin-bottom:var(--space-m);
+	margin:0 calc(-1 * var(--space-l)) var(--space-m);
 
 	object-fit:cover;
 }
 
+/* de titel en de tekst nemen de hele breedte, zodat ze elk op een eigen regel staan */
 main > section:nth-of-type(5) > ul:last-of-type > li > :is(h3, p) {
-	padding-inline:var(--space-l);
+	width:100%;
+}
+
+main > section:nth-of-type(5) > ul:last-of-type > li > p {
+	font-size:1.125rem; /* 18px, zoals de echte site */
 }
 
 /* titel van een interessekaartje: groot, in de gewone letter */
@@ -578,7 +590,7 @@ main > section:nth-of-type(5) > ul:last-of-type > li > a {
 	align-items:center; /* tekst in het midden van de knop */
 
 	min-height:2.25rem; /* 36px, zoals de echte site */
-	margin:var(--space-s) var(--space-l) 0;
+	margin-top:var(--space-s);
 	padding:0 var(--space-m); /* 16px opzij */
 
 	background-color:var(--color-button-secondary);
