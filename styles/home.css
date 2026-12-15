@@ -336,6 +336,11 @@ main > section:first-child a:hover {
 	main > section:nth-of-type(7) > ul
 ) > li > :is(h3, h4) {
 	margin-bottom:var(--space-xs);
+
+	font-family:var(--font-body); /* de gewone letter, zoals de echte site */
+	font-size:1.375rem; /* 22px */
+	font-weight:700; /* de echte site gebruikt 600, maar die dikte heb ik niet van Figtree */
+	line-height:1.2;
 }
 
 :is(
@@ -558,6 +563,14 @@ main > section:nth-of-type(5) > ul:last-of-type > li > img {
 
 main > section:nth-of-type(5) > ul:last-of-type > li > :is(h3, p) {
 	padding-inline:var(--space-l);
+}
+
+/* titel van een interessekaartje: groot, in de gewone letter */
+main > section:nth-of-type(5) > ul:last-of-type > li > h3 {
+	font-family:var(--font-body);
+	font-size:2rem; /* 32px, zoals de echte site */
+	font-weight:700;
+	line-height:1.2;
 }
 
 main > section:nth-of-type(5) > ul:last-of-type > li > a {
