@@ -425,6 +425,40 @@ main > section:nth-of-type(2) h2 {
 	text-align:center;
 }
 
+/* eerste kaartje: ruimte links voor de play-knop */
+main > section:nth-of-type(2) > ul > li:first-child {
+	padding-left:calc(var(--space-l) + 3.5rem + 0.75rem); /* rand + knop + 12px ruimte */
+}
+
+/* gele ronde play-knop linksonder, zoals de echte site.
+   Het icoon is een achtergrondplaatje; de tekst in de span leest alleen een screenreader voor. */
+main > section:nth-of-type(2) > ul > li:first-child > a {
+	position:absolute;
+	bottom:var(--space-l);
+	left:var(--space-l);
+
+	width:3.5rem; /* 56px */
+	height:3.5rem;
+
+	background:var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E") center / 1.5rem no-repeat;
+	border-radius:var(--radius-round);
+}
+
+main > section:nth-of-type(2) > ul > li:first-child > a:hover {
+	background-color:#ffffff;
+}
+
+main > section:nth-of-type(2) > ul > li:first-child > a > span {
+	position:absolute;
+	overflow:hidden;
+	clip-path:inset(50%);
+
+	width:1px;
+	height:1px;
+
+	white-space:nowrap;
+}
+
 /* --- alle mogelijkheden --- */
 /* ankerlinks als een rij ronde knoppen; op een smal scherm kun je de rij opzij schuiven */
 :is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
