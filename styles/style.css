@@ -343,12 +343,12 @@ header > a:last-of-type span {
 	white-space:nowrap;
 }
 
-/* een kruisje in plaats van het menu-icoon als het menu open is */
-header > details[open] > summary img {
+/* een kruisje in plaats van het menu-icoon als het menu open is (niet bij het gebruikersmenu) */
+header > details:first-of-type[open] > summary img {
 	display:none;
 }
 
-header > details[open] > summary::before {
+header > details:first-of-type[open] > summary::before {
 	content:"\2715";
 
 	font-size:1.25rem;
@@ -369,9 +369,19 @@ header > details:first-of-type > nav {
 	overflow-y:auto;
 
 	height:calc(100dvh - 5rem); /* dvh: de hoogte van het scherm */
-	padding:var(--space-l) var(--space-m) var(--space-xl);
+	padding:3.5rem 0.5rem 2.5rem; /* 56px boven, 8px opzij, zoals de echte site */
 
 	background-color:#24282b;
+}
+
+/* als het menu open is, is de header even donker als het menu, zoals de echte site */
+header:has(> details:first-of-type[open]) {
+	background-color:#24282b;
+}
+
+/* en het gebruikersmenu verdwijnt zolang het menu open is */
+header:has(> details:first-of-type[open]) > details:last-of-type {
+	visibility:hidden;
 }
 
 header nav ul {
@@ -379,6 +389,12 @@ header nav ul {
 	padding:0;
 
 	list-style:none;
+}
+
+/* 8px tussen Vacatures, Opleidingen en Ontdek Defensie */
+header nav > ul {
+	display:grid;
+	gap:0.5rem;
 }
 
 header nav a {
@@ -395,12 +411,12 @@ header nav > ul > li > details > summary {
 
 	width:100%;
 	height:auto;
-	padding:var(--space-m) var(--space-s);
+	padding:0.75rem 1rem; /* 12px boven en onder, 16px opzij */
 
 	border-radius:var(--radius-m);
 
 	font-size:1.375rem;
-	font-weight:700;
+	font-weight:600; /* zoals de echte site */
 }
 
 /* rond pijltje rechts */
@@ -410,7 +426,7 @@ header nav > ul > li > details > summary::after {
 	width:2.5rem;
 	height:2.5rem;
 
-	background:var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M5.9 3.3a1 1 0 0 1 1.5-1.3l4.7 5.3a1 1 0 0 1 0 1.3l-4.7 5.4a1 1 0 0 1-1.5-1.3L10 8z'/%3E%3C/svg%3E") center / 1rem no-repeat;
+	background:rgb(255 255 255 / 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M5.9 3.3a1 1 0 0 1 1.5-1.3l4.7 5.3a1 1 0 0 1 0 1.3l-4.7 5.4a1 1 0 0 1-1.5-1.3L10 8z'/%3E%3C/svg%3E") center / 1rem no-repeat; /* licht doorzichtig wit, zoals de echte site */
 	border-radius:var(--radius-round);
 
 	transition:transform 0.2s;
@@ -478,33 +494,64 @@ header nav details > ul > li > a {
 }
 
 /* --- gebruikersmenu --- */
+/* een donker vak onder de knop, met de rechterkant gelijk aan de knop, zoals de echte site */
 header > details:last-of-type > ul {
 	position:absolute;
-	top:100%;
-	right:var(--space-m);
+	top:4.8125rem; /* 77px */
+	right:3.375rem; /* 54px: zo staat de rechterkant gelijk met de gebruikersknop */
+	display:grid;
+	gap:1.5rem; /* 24px tussen de links */
 
-	min-width:14rem;
+	width:13.75rem; /* 220px */
 	margin:0;
-	padding:var(--space-s);
+	padding:1rem 1rem 1.5rem; /* 16px, onder 24px */
 
-	background-color:var(--color-surface);
-	border-radius:var(--radius-m);
+	background-color:#202427;
+	border-radius:2rem;
 
 	list-style:none;
+}
+
+/* de gebruikersknop is lichter als het menu open is */
+header > details:last-of-type[open] > summary {
+	background-color:rgb(255 255 255 / 0.2);
 }
 
 header > details:last-of-type a {
 	display:block;
 
-	padding:var(--space-s) var(--space-m);
+	padding:0 0.125rem;
 
-	border-radius:var(--radius-s);
-
+	font-weight:700;
+	line-height:1;
+	color:#b8bcbf;
 	text-decoration:none;
 }
 
 header > details:last-of-type a:hover {
-	background-color:#3b4044;
+	color:var(--color-text);
+	text-decoration:underline;
+}
+
+/* Inloggen: een gele knop */
+header > details:last-of-type li:last-child a {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+
+	min-height:2rem; /* 32px */
+	margin-top:0.5625rem; /* 9px extra ruimte boven de knop */
+	padding:0 1rem;
+
+	background-color:var(--color-accent);
+	border-radius:var(--radius-round);
+
+	font-size:0.875rem; /* 14px */
+	color:var(--color-on-accent);
+}
+
+header > details:last-of-type li:last-child a:hover {
+	color:var(--color-on-accent);
 }
 
 /* --- zoeken --- */
