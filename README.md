@@ -127,35 +127,36 @@ Nb. Door *open* toe te voegen aan een *details* element kun je deze standaard op
   <summary>uitwerken voor 1<sup>e</sup> voortgang</summary>
 
   ### Stand van zaken
-  De HTML van de pagina's staat
-  Ik heb semantische elementen gebruikt
-  Hamburgermenu gemaakt met summary en details
-  Breakdownschetsen gemaakt
-  Basisstructuur van CSS staat
+
+  - De HTML van de pagina's staat.
+  - Ik heb semantische elementen gebruikt.
+  - Hamburgermenu gemaakt met `summary` en `details`.
+  - Breakdownschetsen gemaakt.
+  - Basisstructuur van de CSS staat.
 
 
   ### Agenda voor meeting
-  samen met je groepje opstellen
 
-  Groep A
-  
+  **Groep A**
+
   Vragen:
-  Mag ik article gebruiken in list items?
-  Hoe laat ik zien welke onderdelen op de echte site JavaScript gebruiken?
-  Hoe maak ik de carrousels zonder JavaScript?
-  Hoe verdeel ik mijn CSS over de pagina's?
+
+  - Mag ik `article` gebruiken in list items?
+  - Hoe laat ik zien welke onderdelen op de echte site JavaScript gebruiken?
+  - Hoe maak ik de carrousels zonder JavaScript?
+  - Hoe verdeel ik mijn CSS over de pagina's?
 
 
   ### Verslag van meeting
 
   Verslag
-  
-  Geen article in list items gebruiken.
-  In de HTML met commentaar uitleggen welke JavaScript-onderdelen ik niet bouw.
-  Een foto gebruiken als placeholder voor de video's.
-  Carrousels met CSS maken via de generator van Chrome (met bronvermelding).
-  Het hamburgermenu met details en summary maken.
-  Eén gedeeld CSS-bestand plus een apart CSS-bestand per pagina.
+
+  - Geen `article` in list items gebruiken.
+  - In de HTML met commentaar uitleggen welke JavaScript-onderdelen ik niet bouw.
+  - Een foto gebruiken als placeholder voor de video's.
+  - Carrousels met CSS maken via de generator van Chrome (met bronvermelding).
+  - Het hamburgermenu met `details` en `summary` maken.
+  - Eén gedeeld CSS-bestand plus een apart CSS-bestand per pagina.
 
 </details>
 
