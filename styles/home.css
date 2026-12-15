@@ -674,6 +674,9 @@ main > section:nth-of-type(3) {
 
 main > section:nth-of-type(3) > p {
 	margin-bottom:3.5rem; /* 56px tussen de tekst en de tabbalk */
+
+	font-size:1.375rem; /* 22px */
+	color:var(--color-text-muted); /* grijs, zoals de echte site */
 }
 
 /* het aantal in de tabbalk, bijvoorbeeld 5: wit in een donker rondje */
@@ -774,6 +777,10 @@ main > section:nth-of-type(3) section > ul > li > a:hover {
 	margin-bottom:var(--space-l);
 }
 
+:is(main > section:nth-of-type(4), main > section:nth-of-type(6)) p {
+	font-size:1.125rem; /* 18px */
+}
+
 :is(main > section:nth-of-type(4), main > section:nth-of-type(6)) h2 {
 	font-family:var(--font-body); /* de gewone letter */
 	font-size:2.5rem; /* 40px */
@@ -815,6 +822,8 @@ main > section:nth-of-type(5) {
 
 main > section:nth-of-type(5) > p {
 	margin-bottom:3rem; /* 48px tussen de tekst en de tabbalk */
+
+	font-size:1.125rem; /* 18px */
 }
 
 /* de carrousel ziet er hier anders uit: één kaartje over de hele breedte,
@@ -957,6 +966,7 @@ main > section:nth-of-type(7) h2 {
 main > section:nth-of-type(7) > p {
 	margin-bottom:var(--space-xl); /* 40px tussen de tekst en de kaartjes */
 
+	font-size:1.375rem; /* 22px */
 	text-align:center;
 }
 

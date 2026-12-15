@@ -131,7 +131,7 @@
 		--color-section:#191d1f;
 		--color-surface:#2f3436;
 		--color-text:#ffffff;
-		--color-text-muted:#c4c7cb;
+		--color-text-muted:#b8bcbf; /* de gedempte grijze kleur van de echte site */
 		--color-border:#4f5357;
 		--color-button-secondary:#43474a;
 		--color-focus:#ffac00;
@@ -269,7 +269,7 @@ body > a:first-child:focus {
    Daarom krijgt hij zijn eigen kleuren, ook in het lichte thema. */
 header {
 	--color-text:#ffffff;
-	--color-text-muted:#c4c7cb;
+	--color-text-muted:#b8bcbf; /* de gedempte grijze kleur van de echte site */
 	--color-surface:#2f3436;
 	--color-focus:#ffac00;
 	--color-menu:#202427; /* de achtergrond van het open menu en het gebruikersmenu */
@@ -527,7 +527,7 @@ header > details:last-of-type a {
 
 	font-weight:700;
 	line-height:1;
-	color:#b8bcbf;
+	color:var(--color-text-muted);
 	text-decoration:none;
 }
 
@@ -570,7 +570,7 @@ header > details:last-of-type li:last-child a:hover {
 /* De footer is altijd donker, net als de header. */
 footer {
 	--color-text:#ffffff;
-	--color-text-muted:#c4c7cb;
+	--color-text-muted:#b8bcbf; /* de gedempte grijze kleur van de echte site */
 	--color-border:#4f5357;
 	--color-surface:#2f3436;
 	--color-focus:#ffac00;
