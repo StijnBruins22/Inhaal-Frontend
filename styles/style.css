@@ -275,10 +275,10 @@ header {
 	z-index:20;
 	display:flex;
 	align-items:center;
-	gap:var(--space-s);
+	gap:0.375rem; /* 6px tussen de knoppen, zoals de echte site */
 
 	min-height:5rem;
-	padding-inline:var(--space-m);
+	padding-inline:0.5rem; /* 8px van de rand, zoals de echte site */
 
 	background-color:#191d1f;
 
@@ -305,8 +305,8 @@ header > a:last-of-type {
 	justify-content:center;
 	align-items:center;
 
-	width:2.75rem; /* 44px: groot genoeg om met je vinger te raken */
-	height:2.75rem;
+	width:2.5rem; /* 40px, zoals de echte site; groot genoeg om met je vinger te raken (minimaal 24px) */
+	height:2.5rem;
 
 	border-radius:var(--radius-round);
 
@@ -528,9 +528,9 @@ footer {
 	display:flex;
 	flex-direction:column;
 	align-items:center;
-	gap:var(--space-l);
+	gap:3rem; /* 48px tussen de onderdelen */
 
-	padding:var(--space-xl) var(--space-m);
+	padding:5rem 1.25rem; /* 80px boven en onder, 20px opzij, zoals de echte site */
 
 	background-color:#191d1f;
 
@@ -551,19 +551,36 @@ footer p {
 	color:var(--color-text-muted);
 }
 
+/* copyright: wit en dik, zoals de echte site */
+footer > p:first-of-type {
+	font-weight:700;
+	color:var(--color-text);
+}
+
+/* na de vraag-knop en de social media is de ruimte groter: 48px + 24px = 72px */
+footer > a:first-child,
+footer nav[aria-label="Social media"] {
+	margin-bottom:1.5rem;
+}
+
 /* --- vraag stellen --- */
 footer > a:first-child {
-	padding:var(--space-m) var(--space-l);
+	display:inline-flex;
+	align-items:center;
 
-	border:0.0625rem solid var(--color-border);
+	min-height:3.5rem; /* 56px, zoals de echte site */
+	padding:0 var(--space-l);
+
+	background-color:rgb(255 255 255 / 0.1); /* licht doorzichtig wit */
 	border-radius:var(--radius-round);
 
+	font-size:1.25rem; /* 20px */
 	font-weight:700;
 	text-decoration:none;
 }
 
 footer > a:first-child:hover {
-	background-color:var(--color-surface);
+	background-color:rgb(255 255 255 / 0.2);
 }
 
 /* --- social media --- */
@@ -575,17 +592,21 @@ footer nav[aria-label="Social media"] {
 footer nav[aria-label="Social media"] ul {
 	display:grid;
 	grid-template-columns:1fr 1fr;
-	gap:var(--space-s);
+	gap:var(--space-m) var(--space-s); /* 16px tussen de rijen, 8px tussen de kolommen */
 }
 
 footer nav[aria-label="Social media"] a {
-	display:block;
+	display:flex;
+	justify-content:center;
+	align-items:center;
 
-	padding:var(--space-m);
+	min-height:3rem; /* 48px, zoals de echte site */
+	padding:0 var(--space-m);
 
-	border:0.0625rem solid var(--color-border);
+	border:0.1875rem solid rgb(255 255 255 / 0.1); /* 3px, licht doorzichtig wit */
 	border-radius:var(--radius-round);
 
+	font-size:1.125rem; /* 18px */
 	font-weight:700;
 	text-decoration:none;
 }
@@ -597,10 +618,11 @@ footer nav[aria-label="Social media"] a:hover {
 /* --- juridische links --- */
 footer nav[aria-label="Juridische informatie"] ul {
 	display:grid;
-	gap:var(--space-m);
+	gap:var(--space-l); /* 24px; samen met de regelhoogte 48px van regel tot regel, zoals de echte site */
 }
 
 footer nav[aria-label="Juridische informatie"] a {
+	font-weight:700;
 	color:var(--color-text-muted);
 	text-decoration:none;
 }
