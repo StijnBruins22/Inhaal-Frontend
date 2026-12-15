@@ -289,7 +289,7 @@ header {
 /* precies in het midden van de header */
 header > a:first-of-type {
 	position:absolute;
-	top:0;
+	top:0.09375rem; /* 1,5px ruimte boven het logo, zoals de echte site */
 	left:50%;
 	transform:translateX(-50%);
 }
