@@ -424,6 +424,11 @@ main > section:nth-of-type(3) section {
 	margin-top:var(--space-xl);
 }
 
+/* kaartjes hier smaller dan in de andere carrousels, zoals op de echte site */
+main > section:nth-of-type(3) section > ul:only-of-type {
+	grid-auto-columns:69%;
+}
+
 /* --- vrouwen bij defensie en keuzekompas --- */
 /* Op de echte site een video als achtergrond. Ik gebruik de foto als placeholder,
    met de tekst eroverheen, net als in de hero. */
