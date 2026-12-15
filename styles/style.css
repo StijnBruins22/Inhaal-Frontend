@@ -553,7 +553,7 @@ footer p {
 
 /* copyright: wit en dik, zoals de echte site */
 footer > p:first-of-type {
-	font-weight:700;
+	font-weight:600;
 	color:var(--color-text);
 }
 
@@ -575,7 +575,7 @@ footer > a:first-child {
 	border-radius:var(--radius-round);
 
 	font-size:1.25rem; /* 20px */
-	font-weight:700;
+	font-weight:600;
 	text-decoration:none;
 }
 
@@ -607,7 +607,7 @@ footer nav[aria-label="Social media"] a {
 	border-radius:var(--radius-round);
 
 	font-size:1.125rem; /* 18px */
-	font-weight:700;
+	font-weight:600;
 	text-decoration:none;
 }
 
@@ -622,7 +622,7 @@ footer nav[aria-label="Juridische informatie"] ul {
 }
 
 footer nav[aria-label="Juridische informatie"] a {
-	font-weight:700;
+	font-weight:600;
 	color:var(--color-text-muted);
 	text-decoration:none;
 }
