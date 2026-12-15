@@ -173,6 +173,21 @@ main > section:first-child a:hover {
 	scroll-snap-align:center;
 }
 
+/* Trots, Mogelijkheden en Ontmoet: de carrousel loopt door tot de rand van het scherm,
+   en het kaartje begint 30px van de rand, zoals de echte site */
+:is(
+	main > section:nth-of-type(2) > ul:only-of-type,
+	main > section:nth-of-type(3) section > ul:only-of-type,
+	main > section:nth-of-type(7) > ul:only-of-type
+) {
+	/* :only-of-type: er staat maar één ul in deze sections; het maakt de selector sterker dan die van het carrouselblok */
+	grid-auto-columns:100%; /* 315px op een telefoon: de breedte min 2 x 30px */
+
+	margin-inline:-1.25rem; /* over de ruimte van de section heen, tot de rand van het scherm */
+	padding-inline:1.875rem; /* 30px */
+	scroll-padding-inline:1.875rem; /* bij het vastklikken rekening houden met die 30px */
+}
+
 /* bolletjes (alleen Chrome en Edge): een rij in het midden onder de carrousel */
 :is(
 	main > section:nth-of-type(2) > ul,
@@ -271,6 +286,7 @@ main > section:first-child a:hover {
 	width:4rem; /* 64px */
 	height:2.5rem; /* 40px */
 	margin-top:3.125rem; /* 50px onder het kaartje */
+	margin-inline:1.875rem; /* 30px van de rand, gelijk met de kaartjes */
 
 	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
 	background-position:center;
@@ -762,7 +778,12 @@ main > section:nth-of-type(3) section {
 
 /* kaartjes hier smaller dan in de andere carrousels, zoals op de echte site */
 main > section:nth-of-type(3) section > ul:only-of-type {
-	grid-auto-columns:69%;
+	grid-auto-columns:73%; /* 230px, zoals de echte site */
+}
+
+/* deze kaartjes klikken links vast in plaats van in het midden, zoals de echte site */
+main > section:nth-of-type(3) section > ul:only-of-type > li {
+	scroll-snap-align:start;
 }
 
 /* --- vrouwen bij defensie en keuzekompas --- */
