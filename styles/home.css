@@ -361,6 +361,32 @@ main > section:nth-of-type(3) section > ul > li > a:hover {
 	text-decoration:underline;
 }
 
+/* --- verborgen tekst in de knoppen van de kaartjes --- */
+/* Je ziet alleen een korte tekst, zoals "Bekijk vacatures". De rest staat in een span
+   die alleen een screenreader voorleest, bijvoorbeeld "voor reservisten".
+   Zo weet iemand met een screenreader welke knop welke is.
+   Hier gebruik ik een span, omdat ik een stukje tekst binnen de link nodig heb. */
+:is(
+	main > section:nth-of-type(3) section > ul > li > a,
+	main > section:nth-of-type(5) > ul:last-of-type > li > a
+) {
+	position:relative; /* de verborgen span blijft binnen de knop, anders schuift hij buiten het scherm */
+}
+
+:is(
+	main > section:nth-of-type(3) section > ul > li > a,
+	main > section:nth-of-type(5) > ul:last-of-type > li > a
+) > span {
+	position:absolute;
+	overflow:hidden;
+	clip-path:inset(50%); /* onzichtbaar, maar een screenreader leest het wel */
+
+	width:1px;
+	height:1px;
+
+	white-space:nowrap;
+}
+
 /* --- algemene ruimte rond de sections (na de hero) --- */
 main > section:not(:first-child) {
 	padding:4.5rem 1.25rem;
