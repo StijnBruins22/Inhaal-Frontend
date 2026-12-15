@@ -371,12 +371,12 @@ header > details:first-of-type > nav {
 	height:calc(100dvh - 5rem); /* dvh: de hoogte van het scherm */
 	padding:3.5rem 0.5rem 2.5rem; /* 56px boven, 8px opzij, zoals de echte site */
 
-	background-color:#24282b;
+	background-color:#202427; /* zelfde kleur als het gebruikersmenu, zoals de echte site */
 }
 
 /* als het menu open is, is de header even donker als het menu, zoals de echte site */
 header:has(> details:first-of-type[open]) {
-	background-color:#24282b;
+	background-color:#202427;
 }
 
 /* en het gebruikersmenu verdwijnt zolang het menu open is */
