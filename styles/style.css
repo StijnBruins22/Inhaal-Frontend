@@ -1,13 +1,5 @@
-/* Volgorde van properties binnen een selector (functioneel):
-   1. positie en layout   (position, display, grid, flex, gap)
-   2. box model           (width, height, margin, padding)
-   3. box styling         (background, border, border-radius)
-   4. typografie          (font, line-height, text-align, color)
-   5. animatie            (transition, animation)
-   Schrijfwijze variabelen: met-streepjes, bijv. --color-text
-
-   Dit bestand geldt voor beide pagina's (index.html en vacature.html).
-   Wat maar op één pagina voorkomt, staat in home.css of vacature.css. */
+/* Opmaak voor beide pagina's. Wat op één pagina staat, staat in home.css of vacature.css.
+   Volgorde van properties: positie/layout, box model, box styling, typografie, animatie. */
 
 
 
@@ -27,11 +19,8 @@
 /*********/
 /* FONTS */
 /*********/
-/* De echte site gebruikt Ferry en Degular. Dat zijn betaalde lettertypes.
-   Ik gebruik twee gratis lettertypes die erop lijken (licentie: SIL Open Font
-   License, zie de map fonts). Ze staan zelf op de server met @font-face,
-   want de koppeling met Google Fonts mag in Europa niet (AVG).
-   woff2 is het kleinst en snelst, woff is de reserve voor oudere browsers. */
+/* Gratis lettertypes die lijken op de betaalde van de echte site (licentie: SIL OFL).
+   Zelf gehost met @font-face, want Google Fonts koppelen mag niet in Europa (AVG). */
 
 /* --- koppen: Archivo Black (lijkt op Ferry) --- */
 @font-face {
@@ -93,7 +82,7 @@
 
 /* licht thema */
 :root {
-	/* kleuren */
+	/* de kleuren */
 	--color-background:#ffffff;
 	--color-section:#f2f2f2;
 	--color-surface:#e0e3e7;
@@ -105,11 +94,11 @@
 	--color-button-secondary:#d7dade;
 	--color-focus:#191d1f;
 
-	/* lettertypes */
+	/* de lettertypes */
 	--font-body:"Figtree", Arial, sans-serif;
 	--font-heading:"Archivo Black", "Arial Black", sans-serif;
 
-	/* ruimte (rem schaalt mee met de lettergrootte van de gebruiker) */
+	/* de ruimte (rem schaalt mee met de lettergrootte van de gebruiker) */
 	--space-xs:0.25rem;
 	--space-s:0.5rem;
 	--space-m:1rem;
@@ -145,9 +134,8 @@
 /***********/
 /* ICONEN */
 /***********/
-/* De iconen van de echte site, als SVG in de CSS (een "data-URI"), zodat er geen losse bestanden nodig zijn.
-   Een SVG in de CSS kan geen variabele als kleur gebruiken. Daarom staat elk icoon er in de kleur die nodig is:
-   donker voor het lichte thema, wit voor het donkere thema, en een vage versie (20%) voor uitgeschakelde pijltjes. */
+/* Iconen als SVG in de CSS. Een SVG kan hier geen variabele als kleur gebruiken,
+   daarom per kleur een versie: donker, wit (donker thema) en vaag (uitgeschakeld). */
 :root {
 	/* play-knop: wit (hero) en donker (op de gele knop bij trots) */
 	--icon-play-white:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
@@ -305,23 +293,10 @@ body > a:first-child:focus {
 /*************/
 /* CARROUSEL */
 /*************/
-/* Carrousel met alleen CSS (homepage en vacaturepagina).
-   Bron: CSS Carousel Configurator van Chrome (https://chrome.dev/carousel-configurator/).
-   Uit de generator: het vastklikken (scroll-snap), de bolletjes (scroll-marker-group en ::scroll-marker)
-   en de pijltjes (::scroll-button, vastgemaakt met anchor-name en position-anchor).
-
-   Waarom hier wel een class (.carousel)?
-   Normaal gebruik ik geen classes, maar selecteer ik met de plek in de HTML (bijv. "de 2e section").
-   De carrousel komt op beide pagina's terug, telkens op een andere plek. Met selectors op de plek
-   zou ik dezelfde code voor elke pagina opnieuw moeten schrijven (dubbele code), en een selector
-   als "de 2e section" zou op de andere pagina een verkeerde lijst raken.
-   Met één class op de lijsten die een carrousel zijn, staat de code maar één keer hier en werkt
-   hij op beide pagina's. De generator gebruikt zelf ook een class.
-
-   Zelf aangepast: de maten, kleuren, iconen en plek van de pijltjes en bolletjes, zodat ze lijken op de echte site.
-   Swipen met scroll-snap werkt in alle browsers. De pijltjes (::scroll-button) en
-   bolletjes (::scroll-marker) zijn nieuw en werken alleen in Chrome en Edge.
-   In andere browsers kun je gewoon swipen of scrollen. */
+/* Carrousel met alleen CSS. Bron: Chrome Carousel Configurator (chrome.dev/carousel-configurator).
+   Maten, kleuren en iconen zelf aangepast. Pijltjes en bolletjes werken alleen in Chrome en Edge.
+   Waarom een class: de carrousel staat op beide pagina's op andere plekken.
+   Met één class staat de code maar één keer hier (geen dubbele code). */
 .carousel {
 	anchor-name:--carousel; /* de pijltjes worden hieraan vastgemaakt */
 	anchor-scope:--carousel; /* elke carrousel krijgt zijn eigen pijltjes */

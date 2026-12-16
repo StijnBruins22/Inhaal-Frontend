@@ -1,15 +1,5 @@
-/* Opmaak die alleen op de homepage (index.html) voorkomt.
-   De gedeelde opmaak (kleuren, ruimtes, header, footer) staat in style.css.
-
-   Volgorde in dit bestand:
-   1. de onderdelen die op meer plekken terugkomen (kaartjes, tabbalk, verborgen tekst)
-   2. de sections van boven naar beneden
-   3. responsive
-
-   De iconen en de carrousel staan in style.css, omdat de vacaturepagina ze ook gebruikt.
-
-  
-   Bij losse getallen staat in het commentaar hoeveel pixels het is. */
+/* Opmaak voor alleen de homepage. Volgorde: onderdelen die terugkomen, sections, responsive.
+   Bij getallen staat in het commentaar hoeveel pixels het is. */
 
 
 
@@ -107,9 +97,7 @@
 }
 
 /* --- verborgen tekst voor screenreaders --- */
-/* Je ziet alleen een korte tekst (of een icoon), maar een screenreader leest de hele tekst voor,
-   bijvoorbeeld "Bekijk vacatures voor reservisten". Zo weet iemand met een screenreader welke knop welke is.
-   Ik gebruik hier een span, omdat ik een stukje tekst binnen de link nodig heb. */
+/* Verborgen tekst: je ziet een korte tekst, een screenreader leest de hele tekst voor. */
 :is(
 	main > section:nth-of-type(2) > ul > li:first-child > a,
 	main > section:nth-of-type(3) section > ul > li > a,
@@ -170,11 +158,8 @@
 	background-color:color-mix(in srgb, var(--color-text) 10%, transparent);
 }
 
-/* de actieve knop: geel met een bolletje ervoor.
-   Zonder JavaScript weet de browser welke groep je hebt gekozen via :target (het #-deel in de adresbalk).
-   Met :has() kijk ik welk element het doel is, en maak ik de link ernaartoe geel.
-   Heb je nog niets gekozen, dan is de eerste knop geel, net als op de echte site.
-   De variabele --dot zet het bolletje aan (zie hieronder). */
+/* actieve knop: geel met bolletje. Met :target en :has() zonder JavaScript.
+   Nog niets gekozen: de eerste knop is geel. */
 main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a,
 main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"],
 main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"],
