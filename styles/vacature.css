@@ -9,6 +9,96 @@
 /* VACATUREPAGINA */
 /******************/
 /* --- hero en voorwaarden --- */
+/* De hero is hier geen foto over het hele scherm (zoals op de homepage),
+   maar kop, foto, voorwaarden en knoppen onder elkaar. */
+main > section:first-child {
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-l); /* 24px tussen de onderdelen */
+
+	padding:var(--space-xl) var(--space-gutter); /* 40px boven en onder, 20px opzij */
+}
+
+main > section:first-child h1 {
+	margin:0;
+
+	font-size:clamp(2.25rem, 11vw, 3rem); /* net als de hero op de homepage */
+}
+
+main > section:first-child > img {
+	width:100%;
+	aspect-ratio:4 / 3;
+	object-fit:cover; /* bijsnijden in plaats van uitrekken */
+
+	border-radius:0.1875rem; /* 3px, net als de kaartjes */
+}
+
+/* de voorwaarden: een lijst met een icoon voor elke regel */
+main > section:first-child ul {
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-m); /* 16px tussen de regels */
+
+	margin:0;
+	padding:0;
+
+	list-style:none;
+	font-size:1.125rem; /* 18px */
+}
+
+main > section:first-child li {
+	display:flex;
+	align-items:flex-start;
+	gap:var(--space-m); /* 16px tussen icoon en tekst */
+}
+
+/* De iconen zijn losse SVG-bestanden (img) en zwart.
+   In het donkere thema maak ik ze wit met filter:invert (uit de les 'Images, icons en co'). */
+main > section:first-child img[src*="icons"] {
+	flex-shrink:0;
+
+	width:1.5rem; /* 24px */
+	height:1.5rem;
+}
+
+@media (prefers-color-scheme:dark) {
+	main > section:first-child img[src*="icons"] {
+		filter:invert(100%);
+	}
+}
+
+/* Solliciteren en Neem contact op: ronde knoppen over de hele breedte */
+main > section:first-child > a {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:var(--space-s); /* 8px tussen icoon en tekst */
+
+	min-height:3.5rem; /* 56px, net als de knoppen op de homepage */
+	padding:0 var(--space-l); /* 24px opzij */
+
+	border-radius:var(--radius-round);
+
+	font-size:1.25rem; /* 20px */
+	font-weight:700;
+	color:var(--color-on-accent);
+	text-decoration:none;
+}
+
+main > section:first-child > a:hover {
+	text-decoration:underline;
+}
+
+/* Solliciteren: geel */
+main > section:first-child > a:first-of-type {
+	background-color:var(--color-accent);
+}
+
+/* Neem contact op: grijs, met een telefoon-icoon */
+main > section:first-child > a:last-of-type {
+	background-color:var(--color-button-secondary);
+	color:var(--color-text);
+}
 
 /* --- dit ga je doen --- */
 
@@ -38,6 +128,32 @@
 /* OPSLAAN-KNOP (MICRO-INTERACTIE) */
 /***********************************/
 /* --- knop --- */
+/* Een ronde knop met een hartje en de tekst 'Opslaan'.
+   De werking (opslaan of niet) komt in stap 6 met JavaScript. */
+main > section:first-child > button {
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:var(--space-s); /* 8px tussen hartje en tekst */
+
+	min-height:3.5rem; /* 56px */
+	padding:0 var(--space-l); /* 24px opzij */
+
+	background-color:transparent;
+	border:0.1875rem solid var(--color-button-secondary); /* rand van 3px */
+	border-radius:var(--radius-round);
+
+	font:inherit;
+	font-size:1.25rem; /* 20px */
+	font-weight:700;
+	color:var(--color-text);
+
+	cursor:pointer;
+}
+
+main > section:first-child > button:hover {
+	background-color:var(--color-button-secondary);
+}
 
 /* --- opgeslagen (aria-pressed="true") --- */
 
