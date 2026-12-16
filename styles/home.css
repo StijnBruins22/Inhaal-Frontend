@@ -776,6 +776,8 @@ main > section:nth-of-type(5) > ul + ul::scroll-marker-group {
 
 /* kaartje: foto boven, tekst eronder, knoppen naast elkaar */
 main > section:nth-of-type(5) > ul + ul > li {
+	scroll-margin-top:5rem; /* na een klik in de tabbalk blijft de tabbalk (60px + 20px) boven het kaartje in beeld */
+
 	display:flex;
 	flex-wrap:wrap; /* zo kunnen de twee knoppen naast elkaar op één regel */
 	align-content:flex-start; /* extra ruimte (als een kaartje hoger is dan zijn inhoud) komt onderaan, niet tussen de regels */

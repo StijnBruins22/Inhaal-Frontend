@@ -150,6 +150,14 @@ html {
 	color-scheme:light dark; /* formulieren en scrollbalken volgen het thema */
 }
 
+/* bij een klik op een ankerlink (#...) soepel naar de plek schuiven in plaats van springen,
+   maar alleen als iemand geen 'minder beweging' heeft ingesteld */
+@media (prefers-reduced-motion:no-preference) {
+	html {
+		scroll-behavior:smooth;
+	}
+}
+
 body {
 	margin:0;
 
