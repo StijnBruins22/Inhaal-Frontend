@@ -63,8 +63,11 @@
 /* --- carrousel (trots, alle mogelijkheden, interessegebieden, ontmoet defensie) --- */
 /* Carrousel met alleen CSS.
    Bron: CSS Carousel Configurator van Chrome (https://chrome.dev/carousel-configurator/).
+   Uit de generator: het vastklikken (scroll-snap), de bolletjes (scroll-marker-group en ::scroll-marker)
+   en de pijltjes (::scroll-button, vastgemaakt met anchor-name en position-anchor).
    De generator gebruikt classes; ik heb ze vervangen door selectors op mijn HTML
    (de ul is de carrousel, elke li is een kaartje).
+   Zelf aangepast: de maten, kleuren, iconen en plek van de pijltjes en bolletjes, zodat ze lijken op de echte site.
    Swipen met scroll-snap werkt in alle browsers. De pijltjes (::scroll-button) en
    bolletjes (::scroll-marker) zijn nieuw en werken alleen in Chrome en Edge.
    In andere browsers kun je gewoon swipen of scrollen.

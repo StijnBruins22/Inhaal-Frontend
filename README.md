@@ -280,5 +280,11 @@ Nb. Door *open* toe te voegen aan een *details* element kun je deze standaard op
 
   1. [The A11Y Project – Checklist](https://www.a11yproject.com/checklist/) – gebruikt bij de toegankelijkheidstest.
   2. [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) – kleurcontrast getest.
+  3. [CSS Carousel Configurator – Chrome](https://chrome.dev/carousel-configurator/) – gebruikt voor de basis van de carrousels (scroll-snap, de pijltjes en de bolletjes). Het uiterlijk en de maten heb ik zelf aangepast naar de echte site. Ook vermeld in `home.css`.
+  4. [Fontsource – Figtree](https://fontsource.org/fonts/figtree) – fontbestanden van Figtree (400, 500, 600 en 700), vervanger voor het betaalde lettertype Degular.
+  5. [Fontsource – Archivo Black](https://fontsource.org/fonts/archivo-black) – fontbestanden van Archivo Black, vervanger voor het betaalde lettertype Ferry.
+  6. Figtree (Erik Kennedy) en Archivo Black (Omnibus-Type) – beide onder de SIL Open Font License; de licenties staan in de map `fonts`.
+  7. [Werken bij Defensie](https://werkenbijdefensie.nl/) – de site die ik nabouw: teksten, afbeeldingen, kleuren (hun custom properties), iconen (SVG), favicon en de gemeten maten.
+  8. [Tijd voor Defensie – YouTube](https://www.youtube.com/watch?v=FJYuDHrX_94) – de video waar de knop in de hero naartoe linkt.
 
 </details>
