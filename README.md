@@ -170,26 +170,32 @@ Nb. Door *open* toe te voegen aan een *details* element kun je deze standaard op
   <summary>uitwerken voor 2<sup>e</sup> voortgang</summary>
 
   ### Stand van zaken
-  hier dit ging goed & dit was lastig (neem ook screenshots op van delen van je website en code)
+
+  - De homepage is af voor mobiel (375px) en gelijkgetrokken met de echte site: koppen, afstanden, kleuren, knoppen en kaartjes zijn gemeten en nagebouwd.
+  - Header, hamburgermenu, gebruikersmenu en footer werken zonder JavaScript (`details` en `summary`).
+  - Carrousels gemaakt met alleen CSS, met de generator van Chrome als basis.
+  - De tabbalk werkt met ankerlinks; de gekozen knop wordt geel met `:target` en `:has()`.
+  - Licht en donker thema met custom properties.
+  - De CSS is opgeruimd: `style.css` voor de gedeelde onderdelen, `home.css` en `vacature.css` per pagina.
 
 
   ### Agenda voor meeting
-  samen met je groepje opstellen
 
-  | student 1      | student 2          | student 3    | student 4        |
-  | ---            | ---                | ---          | ---              |
-  | dit bespreken  | en dit             | en ik dit    | en dan ik dat    |
-  | en dat ook nog | dit als er tijd is | nog een punt | dit wil ik zeker |
-  | ...            | ...                | ...          | ...              |
+  **Groep A**
+
+  Vragen:
+
+  - Op de echte site zie je bij "Bekijk alle mogelijkheden" en "Interessegebieden" steeds één groep tegelijk (tabs met JavaScript). Ik heb alle groepen onder elkaar gezet, met ankerlinks in de tabbalk, en de gekozen knop wordt geel via `:target`. Daarom heb ik de titels van de groepen (zoals "Vacatures") zichtbaar gelaten. Is dit oké, of moet ik de tabs met CSS nabouwen en de titels dan alleen voor screenreaders laten staan?
+  - Op de echte site klik je in het hamburgermenu door naar een nieuw scherm. Bij mij klapt het open als een accordeon met `details`. Is dat goed?
+  - Degular en Ferry zijn betaalde lettertypes, dus ik gebruik Figtree en Archivo Black. Daardoor zijn knoppen en koppen iets breder dan op de echte site. Is dat oké?
+  - De CSS uit de carrouselgenerator (`::scroll-button`, `::scroll-marker`, `scroll-marker-group`, `anchor-name` en `position-anchor`) wordt door VS Code en waarschijnlijk ook door de W3C-validator nog niet herkend. Is het genoeg als ik dat in mijn README uitleg?
+  - De CSS-carrousel zet de pijltjes en bolletjes in de Tab-volgorde vóór de inhoud, en dat kan ik niet veranderen. Is dat acceptabel, of moet ik de bolletjes weghalen?
+  - Ga ik eerst de vacaturepagina op mobiel maken en daarna beide pagina's responsive, of eerst de homepage responsive?
 
 
   ### Verslag van meeting
-  hier na afloop snel de uitkomsten van de meeting vastleggen
 
-  - punt 1
-  - punt 2
-  - nog een punt
-- ...
+  - 
 
 </details>
 
