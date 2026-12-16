@@ -22,23 +22,23 @@
    donker voor het lichte thema, wit voor het donkere thema, en een vage versie (20%) voor uitgeschakelde pijltjes. */
 :root {
 	/* play-knop: wit (hero) en donker (op de gele knop bij trots) */
-	--icoon-play-wit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
-	--icoon-play-donker:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
+	--icon-play-white:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
+	--icon-play-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M7 4.537C7 3.01 8.134 2.562 9.53 3.459l10.464 6.912c.872.449 1.221 1.347.872 2.424-.174.449-.523.718-.872.898L9.53 20.604C8.134 21.412 7 20.964 7 19.437z'/%3E%3C/svg%3E");
 
 	/* pijl (carrousels) */
-	--icoon-pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-	--icoon-pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-	--icoon-pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-	--icoon-pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--icon-arrow-left:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--icon-arrow-right:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+	--icon-arrow-left-faded:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+	--icon-arrow-right-faded:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191d1f33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
 }
 
 /* in het donkere thema: dezelfde iconen in wit */
 @media (prefers-color-scheme:dark) {
 	:root {
-		--icoon-pijl-links:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-		--icoon-pijl-rechts:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
-		--icoon-pijl-links-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
-		--icoon-pijl-rechts-vaag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--icon-arrow-left:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--icon-arrow-right:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
+		--icon-arrow-left-faded:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M10.793 3.793a1 1 0 1 1 1.414 1.414L6.414 11H20a1 1 0 0 1 0 2H6.414l5.793 5.793a1 1 0 0 1-1.414 1.414l-7.5-7.5a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E");
+		--icon-arrow-right-faded:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff33' d='M11.793 3.793a1 1 0 0 1 1.414 0l7.5 7.5a1 1 0 0 1 0 1.414l-7.5 7.5a1 1 0 0 1-1.414-1.414L17.586 13H4a1 1 0 0 1 0-2h13.586l-5.793-5.793a1 1 0 0 1 0-1.414'/%3E%3C/svg%3E");
 	}
 }
 
@@ -70,8 +70,8 @@
 	main > section:nth-of-type(5) > ul + ul,
 	main > section:nth-of-type(7) > ul
 ) {
-	anchor-name:--carrousel; /* de pijltjes worden hieraan vastgemaakt */
-	anchor-scope:--carrousel; /* elke carrousel krijgt zijn eigen pijltjes */
+	anchor-name:--carousel; /* de pijltjes worden hieraan vastgemaakt */
+	anchor-scope:--carousel; /* elke carrousel krijgt zijn eigen pijltjes */
 	display:grid;
 	grid-auto-flow:column; /* alle kaartjes naast elkaar */
 	grid-auto-columns:100%; /* één kaartje per keer; de breedte hangt af van de padding hieronder */
@@ -174,7 +174,7 @@
 	main > section:nth-of-type(7) > ul
 )::scroll-button(*) {
 	position:fixed;
-	position-anchor:--carrousel;
+	position-anchor:--carousel;
 	position-area:bottom center;
 	position-visibility:always;
 
@@ -202,7 +202,7 @@
 	justify-self:start; /* links onder de carrousel */
 
 	content:"" / "Vorige"; /* geen zichtbare tekst, wel voorgelezen als 'Vorige' */
-	background-image:var(--icoon-pijl-links);
+	background-image:var(--icon-arrow-left);
 }
 
 :is(
@@ -214,7 +214,7 @@
 	justify-self:end; /* rechts onder de carrousel */
 
 	content:"" / "Volgende";
-	background-image:var(--icoon-pijl-rechts);
+	background-image:var(--icon-arrow-right);
 }
 
 :is(
@@ -252,7 +252,7 @@
 	main > section:nth-of-type(5) > ul + ul,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(left):disabled {
-	background-image:var(--icoon-pijl-links-vaag);
+	background-image:var(--icon-arrow-left-faded);
 }
 
 :is(
@@ -261,7 +261,7 @@
 	main > section:nth-of-type(5) > ul + ul,
 	main > section:nth-of-type(7) > ul
 )::scroll-button(right):disabled {
-	background-image:var(--icoon-pijl-rechts-vaag);
+	background-image:var(--icon-arrow-right-faded);
 }
 
 /* --- kaartjes met de tekst over de foto (trots, alle mogelijkheden, ontmoet defensie) --- */
@@ -405,7 +405,7 @@
    Zonder JavaScript weet de browser welke groep je hebt gekozen via :target (het #-deel in de adresbalk).
    Met :has() kijk ik welk element het doel is, en maak ik de link ernaartoe geel.
    Heb je nog niets gekozen, dan is de eerste knop geel, net als op de echte site.
-   De variabele --bolletje zet het bolletje aan (zie hieronder). */
+   De variabele --dot zet het bolletje aan (zie hieronder). */
 main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a,
 main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"],
 main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"],
@@ -420,18 +420,18 @@ main > section:nth-of-type(5):has(#gevechtseenheden:target) a[href="#gevechtseen
 main > section:nth-of-type(5):has(#in-de-lucht:target) a[href="#in-de-lucht"],
 main > section:nth-of-type(5):has(#op-het-water:target) a[href="#op-het-water"],
 main > section:nth-of-type(5):has(#beveiliging:target) a[href="#beveiliging"] {
-	--bolletje:block;
+	--dot:block;
 
 	background-color:var(--color-accent);
 
 	color:var(--color-on-accent);
 }
 
-/* het bolletje van 6px: alleen zichtbaar als --bolletje aan staat (bij de actieve knop) */
+/* het bolletje van 6px: alleen zichtbaar als --dot aan staat (bij de actieve knop) */
 :is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type a::before {
 	content:"";
 
-	display:var(--bolletje, none);
+	display:var(--dot, none);
 	width:0.375rem; /* 6px */
 	height:0.375rem;
 
@@ -576,7 +576,7 @@ main > section:first-child > a::before {
 	width:1.5rem; /* 24px */
 	height:1.5rem;
 
-	background:var(--icoon-play-wit) center / contain no-repeat;
+	background:var(--icon-play-white) center / contain no-repeat;
 }
 
 /* --- trots --- */
@@ -605,7 +605,7 @@ main > section:nth-of-type(2) > ul > li:first-child > a {
 	width:3.5rem; /* 56px */
 	height:3.5rem;
 
-	background:var(--color-accent) var(--icoon-play-donker) center / 1.5rem no-repeat;
+	background:var(--color-accent) var(--icon-play-dark) center / 1.5rem no-repeat;
 	border-radius:var(--radius-round);
 }
 
