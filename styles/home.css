@@ -886,7 +886,7 @@ main > section:nth-of-type(7) > a {
 
 	width:fit-content;
 	min-height:3.5rem; /* 56px */
-	margin:4.8125rem auto 0; /* 77px onder de bolletjes; zo staat de knop 147px onder het kaartje, net als op de echte site */
+	margin:var(--space-section) auto 0; /* 72px ruimte boven de knop, net zoveel als tussen de sections; auto opzij zet de knop in het midden */
 	padding:0 var(--space-l); /* 24px opzij */
 
 	background-color:var(--color-accent);
