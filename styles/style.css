@@ -294,7 +294,7 @@ body > a:first-child:focus {
 /* CARROUSEL */
 /*************/
 /* Carrousel met alleen CSS. Bron: Chrome Carousel Configurator (chrome.dev/carousel-configurator).
-   Maten, kleuren en iconen zelf aangepast. Pijltjes en bolletjes werken alleen in Chrome en Edge.
+   Maten, kleuren en iconen zelf aangepast.
    Waarom een class: de carrousel staat op beide pagina's op andere plekken.
    Met één class staat de code maar één keer hier (geen dubbele code). */
 .carousel {
