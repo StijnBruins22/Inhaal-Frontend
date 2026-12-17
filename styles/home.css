@@ -123,17 +123,17 @@
 
 /* --- tabbalk (alle mogelijkheden en interessegebieden) --- */
 /* Op de echte site zijn dit tabbladen met JavaScript. Ik gebruik ankerlinks naar de groepen.
-   De rij ziet eruit als één grote pil; op een smal scherm kun je hem opzij schuiven. */
+   De rij ziet eruit als één grote pil, op een smal scherm kun je hem opzij schuiven. */
 :is(main > section:nth-of-type(3), main > section:nth-of-type(5)) > ul:first-of-type {
 	display:flex;
 	gap:0.75rem; /* 12px tussen de knoppen */
 	overflow-x:auto;
-	scrollbar-width:none; /* geen schuifbalk, zoals de echte site */
+	scrollbar-width:none; /* geen schuifbalk */
 
 	margin:0 0 1.25rem; /* 20px onder de balk */
 	padding:0.625rem; /* 10px */
 
-	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig, past bij licht en donker */
+	background-color:color-mix(in srgb, var(--color-text) 10%, transparent); /* licht doorzichtig */
 	border-radius:var(--radius-round);
 
 	list-style:none;
@@ -159,7 +159,7 @@
 }
 
 /* actieve knop: geel met bolletje. Met :target en :has() zonder JavaScript.
-   Nog niets gekozen: de eerste knop is geel. */
+   Nog niets gekozen: dan is de eerste knop is geel. */
 main > section:nth-of-type(3):not(:has(:target)) > ul:first-of-type > li:first-child a,
 main > section:nth-of-type(3):has(#vacatures:target) a[href="#vacatures"],
 main > section:nth-of-type(3):has(#open-sollicitatie:target) a[href="#open-sollicitatie"],
